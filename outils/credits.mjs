@@ -4,7 +4,7 @@ const R=new URL('../',import.meta.url),lit=f=>fs.readFileSync(new URL(f,R),'utf8
 for(const f of fs.readdirSync(new URL('biblio/',R)))if(f!=='compte.js')new Function('range',lit('biblio/'+f))((t,l)=>{for(const p of l){const k=D.collections.find(c=>p.src===c.nom||p.src.startsWith(c.nom+' '))?.nom||D.collections.find(c=>p.src.startsWith(c.nom))?.nom;if(!k)throw Error('collection sans licence : '+p.src);N[k]=(N[k]||0)+1;tot++;if(k==='Uiverse')A.set(p.par,(A.get(p.par)||0)+1)}});
 const C=D.collections.filter(c=>N[c.nom]).sort((a,b)=>N[b.nom]-N[a.nom]),e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),sans=s=>s.replace(/\s*[<(][^<>()\s]*(@|https?:)[^<>()\s]*[>)]/g,'').replace(/^[#*\s]*copyright\s*(\(c\)|©)?\s*/i,'').replace(/^©\s*/,'').trim(),bi=(fr,en)=>`<span lang="fr">${fr}</span><span lang="en">${en}</span>`,nb=n=>bi(n.toLocaleString('fr-BE'),n.toLocaleString('en-GB'));
 const barre='\n\n'+'='.repeat(78)+'\n\n';
-fs.writeFileSync(new URL('third-party-licenses.txt',R),`UI Shaker: third-party licences
+fs.writeFileSync(new URL('third-party-licenses.txt',R),`Mix My UI: third-party licences
 
 The free pieces in biblio/ come from the projects below. They were adapted: each
 piece was extracted, its styles were isolated under its own class, scripts and
@@ -15,24 +15,24 @@ fs.writeFileSync(new URL('credits.html',R),`<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Credits, UI Shaker</title>
-<meta name="description" content="The authors, projects and licences behind the free pieces of UI Shaker.">
+<title>Credits, Mix My UI</title>
+<meta name="description" content="The authors, projects and licences behind the free pieces of Mix My UI.">
 <meta name="theme-color" content="#0a0a0c">
 <link rel="icon" href="icon.svg"><link rel="stylesheet" href="credits.css"><script src="credits.js"></script>
 </head><body>
 <!-- écrit par outils/credits.mjs -->
-<header><a href="./" id="retour"><img src="icon.svg" alt="" width="34" height="34">UI Shaker</a><div role="group" aria-label="Language"><button data-l="fr" lang="fr">FR</button><button data-l="en" lang="en">EN</button></div></header>
+<header><a href="./" id="retour"><img src="icon.svg" alt="" width="34" height="34">Mix My UI</a><div role="group" aria-label="Language"><button data-l="fr" lang="fr">FR</button><button data-l="en" lang="en">EN</button></div></header>
 <main>
 <h1>${bi('Crédits','Credits')}</h1>
-<p>${bi(`UI Shaker est fait par Mr-Aurevo. ${nb(tot)} de ses pièces viennent de projets libres, faits par d’autres. Merci à eux.`,`UI Shaker is made by Mr-Aurevo. ${nb(tot)} of its pieces come from free projects made by other people. Thank you to them.`)}</p>
+<p>${bi(`Mix My UI est fait par Mr-Aurevo. ${nb(tot)} de ses pièces viennent de projets libres, faits par d’autres. Merci à eux.`,`Mix My UI is made by Mr-Aurevo. ${nb(tot)} of its pieces come from free projects made by other people. Thank you to them.`)}</p>
 <p>${bi('Tu peux utiliser ces pièces, même dans une app payante. Garde seulement la ligne qui cite l’auteur et la licence : elle est déjà dans le code que tu copies.','You can use these pieces, even in a paid app. Just keep the line that credits the author and the licence: it is already in the code you copy.')}</p>
-<p>${bi('Les styles faits ici sont libres : utilise-les où tu veux, sans citer personne. L’outil lui-même est un logiciel libre, sous licence GPL 3 ou plus récente.','The styles made here are free: use them anywhere, no credit needed. The tool itself is free software, under the GPL, version 3 or later.')} <a href="https://github.com/MrAurevo/ui-shaker">${bi('Code source','Source code')}</a></p>
+<p>${bi('Les styles faits ici sont libres : utilise-les où tu veux, sans citer personne. L’outil lui-même est un logiciel libre, sous licence GPL 3 ou plus récente.','The styles made here are free: use them anywhere, no credit needed. The tool itself is free software, under the GPL, version 3 or later.')} <a href="https://github.com/MrAurevo/mix-my-ui">${bi('Code source','Source code')}</a></p>
 <p><a href="third-party-licenses.txt">${bi('Lire le texte complet des licences','Read the full licence texts')}</a></p>
 <h2>${bi('Projets','Projects')}</h2>
 <div class="large"><table><thead><tr><th>${bi('Projet','Project')}</th><th>${bi('Droits','Copyright')}</th><th>${bi('Licence','Licence')}</th><th class="n">${bi('Pièces','Pieces')}</th></tr></thead><tbody>
 ${C.map(c=>`<tr><td>${c.gh?`<a href="https://github.com/${e(c.gh)}">${e(c.nom)}</a>`:e(c.nom)}</td><td>${e(sans(c.cop[0]))}</td><td>${e(c.lic)}</td><td class="n">${nb(N[c.nom])}</td></tr>`).join('\n')}
 </tbody></table></div>
-<p class="petit">${bi('Ces projets n’ont pas de lien avec UI Shaker et ne le recommandent pas. Leurs noms et leurs marques restent à eux.','These projects are not affiliated with UI Shaker and do not endorse it. Their names and trademarks remain theirs.')}</p>
+<p class="petit">${bi('Ces projets n’ont pas de lien avec Mix My UI et ne le recommandent pas. Leurs noms et leurs marques restent à eux.','These projects are not affiliated with Mix My UI and do not endorse it. Their names and trademarks remain theirs.')}</p>
 <h2>${bi(`Les ${nb(A.size)} auteurs d’Uiverse`,`The ${nb(A.size)} Uiverse authors`)}</h2>
 <ul>${[...A].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([n,k])=>`<li>${e(n)}${k>1?` <small>${k}</small>`:''}</li>`).join('')}</ul>
 <h2>${bi('Polices','Fonts')}</h2>

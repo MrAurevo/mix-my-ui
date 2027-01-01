@@ -1,4 +1,4 @@
-/* UI Shaker : habillage Void Glow (rouge #e03545 sur noir), repris du kit PC Command. */
+/* Mix My UI : habillage Void Glow (rouge #e03545 sur noir), repris du kit PC Command. */
 @font-face{font-family:Outfit;font-weight:400;font-display:swap;src:url(commun/outfit-latin-400-normal.woff2)}
 @font-face{font-family:Outfit;font-weight:600;font-display:swap;src:url(commun/outfit-latin-600-normal.woff2)}
 :root{--fond:#030304;--pan:#0a0a0c;--pan2:#101012;--txt:#eef1f6;--gris:#9aa3b4;--rouge:#e03545;--plein:#d22f3f;--rouge2:#ff7c88;--voile:rgba(224,53,69,.16);--bleu:#7fb0cd;--trait:rgba(255,255,255,.09);--bt:rgba(255,255,255,.065);--bt2:rgba(255,255,255,.13);--lueur:0 0 22px rgba(224,53,69,.42)}

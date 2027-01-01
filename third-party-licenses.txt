@@ -1,4 +1,4 @@
-UI Shaker: third-party licences
+Mix My UI: third-party licences
 
 The free pieces in biblio/ come from the projects below. They were adapted: each
 piece was extracted, its styles were isolated under its own class, scripts and

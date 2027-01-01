@@ -9,7 +9,7 @@ const port = Number(process.env.PORT) || 8123;
 
 createServer(async (request, response) => {
   try {
-    const path = decodeURIComponent(new URL(request.url, "http://x").pathname).replace(/^\/ui-shaker(?=\/)/, ""); // same address as online
+    const path = decodeURIComponent(new URL(request.url, "http://x").pathname).replace(/^\/mix-my-ui(?=\/)/, ""); // same address as online
     const file = normalize(join(root, path.endsWith("/") ? `${path}index.html` : path));
     if (!file.startsWith(root + sep)) throw new Error("outside");
     const body = await readFile(file);

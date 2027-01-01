@@ -4,17 +4,17 @@
 <!-- rien ne peut partir vers un autre site : ni image, ni police, ni envoi de données -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src data: blob:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>UI Shaker</title>
+<title>Mix My UI</title>
 <meta name="description" content="Mix buttons, gauges, menus and backgrounds from about 150,000 styles, see the result live, then copy it into your AI. Free, no account.">
-<link rel="canonical" href="https://mraurevo.com/ui-shaker/">
-<meta property="og:title" content="UI Shaker">
+<link rel="canonical" href="https://mraurevo.com/mix-my-ui/">
+<meta property="og:title" content="Mix My UI">
 <meta property="og:description" content="Pick each piece of an interface, see it live, copy it into your AI. About 150,000 styles, free, no account.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://mraurevo.com/ui-shaker/">
-<meta property="og:image" content="https://mraurevo.com/ui-shaker/preview.jpg">
+<meta property="og:url" content="https://mraurevo.com/mix-my-ui/">
+<meta property="og:image" content="https://mraurevo.com/mix-my-ui/preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="UI Shaker: a list of styles on the left, the mixed interface on the right">
+<meta property="og:image:alt" content="Mix My UI: a list of styles on the left, the mixed interface on the right">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a0a0c">
 <link rel="icon" href="icon.svg">
@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="outil.css">
 </head><body>
 <div id="outil">
-<header id="haut"><div id="marque"><img src="icon.svg" alt="" width="34" height="34"><h1 id="nom">UI Shaker</h1></div><p>Choisis chaque pièce, regarde le résultat, copie-le dans ton IA.</p><div class="d"><div id="langue" class="seg" role="group" aria-label="Langue"><button data-l="fr" lang="fr" title="Français">FR</button><button data-l="en" lang="en" title="English">EN</button></div><button class="b" id="retour" aria-label="Annuler" disabled><span>Annuler</span><svg viewBox="0 0 24 24"><path d="M9 5 4 10l5 5M4 10h10a5.500 5.500 0 0 1 0 11h-3"/></svg></button><div id="autres"><button class="b" popovertarget="pmel">Mes mélanges</button><button class="b" id="lien">Copier le lien</button><button class="b" id="enreg">Enregistrer le HTML</button><button class="b" id="feuille" title="Un fichier .css avec les couleurs en tête">Enregistrer le CSS</button><a class="b" id="credits" href="credits.html">Crédits</a></div><button class="b" id="plein" aria-pressed="false" aria-label="Agrandir l’aperçu"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button class="b" id="copie">Copier pour l’IA</button><button class="b" id="ouvre" popovertarget="tiroir" aria-label="Plus de réglages">•••</button></div></header>
+<header id="haut"><div id="marque"><img src="icon.svg" alt="" width="34" height="34"><h1 id="nom">Mix My UI</h1></div><p>Choisis chaque pièce, regarde le résultat, copie-le dans ton IA.</p><div class="d"><div id="langue" class="seg" role="group" aria-label="Langue"><button data-l="fr" lang="fr" title="Français">FR</button><button data-l="en" lang="en" title="English">EN</button></div><button class="b" id="retour" aria-label="Annuler" disabled><span>Annuler</span><svg viewBox="0 0 24 24"><path d="M9 5 4 10l5 5M4 10h10a5.500 5.500 0 0 1 0 11h-3"/></svg></button><div id="autres"><button class="b" popovertarget="pmel">Mes mélanges</button><button class="b" id="lien">Copier le lien</button><button class="b" id="enreg">Enregistrer le HTML</button><button class="b" id="feuille" title="Un fichier .css avec les couleurs en tête">Enregistrer le CSS</button><a class="b" id="credits" href="credits.html">Crédits</a></div><button class="b" id="plein" aria-pressed="false" aria-label="Agrandir l’aperçu"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button class="b" id="copie">Copier pour l’IA</button><button class="b" id="ouvre" popovertarget="tiroir" aria-label="Plus de réglages">•••</button></div></header>
 <div id="tri"><div id="cats" role="group" aria-label="Catégorie de style"></div><div><button class="b" id="hasard" title="Tire des pièces qui vont ensemble. Celles au cadenas fermé ne bougent pas.">Au hasard</button><button class="b" id="bpal" popovertarget="ppal">Ma palette<i id="puces"></i></button></div>
 <label id="lapp"><span>Exemple</span><select id="app" aria-label="App d’exemple"></select></label><div id="nb" role="group" aria-label="Nombre d’écrans de l’app"><span>Mon app a</span><button class="b" id="moins" aria-label="Un écran de moins">−</button><output></output><button class="b" id="plus" aria-label="Un écran de plus">+</button></div></div>
 <nav id="sec" aria-label="Sections"></nav>

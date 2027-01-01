@@ -5,7 +5,7 @@
   let l = [q, g].find(x => x === 'fr' || x === 'en') || (/^fr/i.test(navigator.language) ? 'fr' : 'en');
   const pose = () => {
     document.documentElement.lang = l;
-    document.title = l === 'fr' ? 'Crédits, UI Shaker' : 'Credits, UI Shaker';
+    document.title = l === 'fr' ? 'Crédits, Mix My UI' : 'Credits, Mix My UI';
     for (const b of document.querySelectorAll('[data-l]')) b.setAttribute('aria-pressed', b.dataset.l === l);
     const r = document.querySelector('#retour'); if (r) r.href = './?lang=' + l;
   };

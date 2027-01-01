@@ -1,7 +1,7 @@
 /* Langue et nom du mélangeur. Le français est écrit dans le code ; l'anglais est ici, « français=anglais », un texte entre deux barres.
    # remplace n'importe quel nombre. « rayon:texte » ou « app:texte » ne vaut que dans ce rayon ou cette app. Contrôle : outils/langue.mjs */
 /* le nom se change ici, et nulle part ailleurs */
-const NOM='UI Shaker',SITE='https://mraurevo.com/ui-shaker/';
+const NOM='Mix My UI',SITE='https://mraurevo.com/mix-my-ui/';
 let LG='fr';
 const ANGLAIS={
 /* rayons, catégories, familles, formes, couleurs */
