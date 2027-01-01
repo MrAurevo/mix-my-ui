@@ -18,20 +18,7 @@ Describing a look to an AI is hard. Here you choose it instead: the button from 
 - Copy the prompt, a single piece or a link to your mix, or save the HTML or the CSS.
 - Works on computers and phones, in English and French. No account and no tracking: your mixes stay in your browser.
 
-## Run it
-
-It is a plain web page: no build, no dependencies. With [Node.js](https://nodejs.org) 22 or later:
-
-```
-npm start
-npm test
-```
-
-Then open http://127.0.0.1:8123. `npm test` checks that every style has its English name.
-
-## How it works
-
-`commun/` draws the pieces and assembles the page, `biblio/` holds the free pieces, loaded one section at a time, and `outils/` contains the scripts that built and checked them. The preview and the code you copy come from the same function, so you get what you see. File names and comments are in French.
+## Privacy
 
 The site blocks every outside request, fonts included. The code you copy links to Google Fonts when a style needs one; the prompt explains how to host the fonts yourself.
 

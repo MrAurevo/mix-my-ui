@@ -1,17 +1,20 @@
-@font-face{font-family:Outfit;font-weight:400;font-display:swap;src:url(commun/outfit-latin-400-normal.woff2)}
-@font-face{font-family:Outfit;font-weight:600;font-display:swap;src:url(commun/outfit-latin-600-normal.woff2)}
+@font-face{font-family:"Mix Barlow";font-weight:400;font-display:swap;src:url(commun/barlow-400.woff2)}
+@font-face{font-family:"Mix Barlow";font-weight:600;font-display:swap;src:url(commun/barlow-600.woff2)}
+@font-face{font-family:"Mix Condensed";font-weight:600;font-display:swap;src:url(commun/barlow-condensed-600.woff2)}
+@font-face{font-family:"Mix Londrina";font-weight:400;font-display:swap;src:url(commun/londrina-solid-400.woff2)}
 *{box-sizing:border-box;margin:0}
-html{background:#030304;color-scheme:dark}
-body{min-height:100vh;color:#eef1f6;font:400 17px/1.55 Outfit,"Trebuchet MS","Segoe UI",sans-serif;background:radial-gradient(1000px 460px at 6% -60px,rgba(224,53,69,.34),transparent 60%) no-repeat}
+html{background:#130c13;color-scheme:dark}
+body{min-height:100vh;color:#f1ebdd;font:400 17px/1.55 "Mix Barlow","Segoe UI",sans-serif}
 html[lang=fr] main span[lang=en],html[lang=en] main span[lang=fr]{display:none}
-header{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid #ffffff17}
-#retour{display:flex;align-items:center;gap:10px;font-weight:600;font-size:20px;color:inherit;text-decoration:none}
-header div{display:flex;padding:3px;border-radius:8px;background:#ffffff11}
-button{font:inherit;font-size:15px;color:inherit;background:none;border:0;border-radius:6px;padding:4px 12px;cursor:pointer}button[aria-pressed=true]{background:#d22f3f;color:#fff;font-weight:600}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid #46303a;background:linear-gradient(90deg,#130c13 0,#130c13e0 24%,#130c1380 60%,#130c1399),url(commun/ville.webp) 50% 38%/max(100%,1100px) auto #130c13}
+#retour{display:flex;align-items:center;gap:10px;font:400 27px/1 "Mix Londrina","Arial Narrow",sans-serif;letter-spacing:.03em;text-transform:uppercase;color:inherit;text-decoration:none}
+#retour::after{content:"";width:.42em;height:.8em;margin-left:-.1em;background:#e63a2c}
+header div{display:flex}
+button{font:inherit;color:#c5b9b1;background:none;border:0;min-width:44px;min-height:40px;cursor:pointer}button:hover{color:#fff}button[aria-pressed=true]{color:#fff;font-weight:600;box-shadow:inset 0 -3px #f0b45a}
 main{max-width:860px;margin:0 auto;padding:38px 18px 80px}
-h1{font-size:40px;font-weight:600;line-height:1.1;margin-bottom:18px}h2{font-size:24px;font-weight:600;margin:46px 0 12px}p{margin-top:12px;max-width:66ch}
-main a{color:#ff8f99;text-underline-offset:3px}main a:hover{color:#fff}:focus-visible{outline:2px solid #ff7c88;outline-offset:3px;border-radius:4px}
-.large{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px}th{font-weight:600;color:#9aa3b4}th,td{text-align:left;padding:8px 14px 8px 0;border-bottom:1px solid #ffffff14;vertical-align:top}.n{text-align:right;padding-right:0;font-variant-numeric:tabular-nums}td:nth-child(3){white-space:nowrap}
-.petit{font-size:15px;color:#9aa3b4}small{color:#7fb0cd;font-size:13px}
+h1,h2{font-family:"Mix Londrina","Arial Narrow",sans-serif;font-weight:400;letter-spacing:.02em;text-transform:uppercase}h1{font-size:54px;line-height:1.08;margin-bottom:18px}h2{font-size:34px;margin:46px 0 12px}p{margin-top:12px;max-width:66ch}
+main a{color:#f0b45a;text-underline-offset:4px}main a:hover{color:#ffdca6}:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.large{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px}th{font:600 20px/1.2 "Mix Condensed","Arial Narrow",sans-serif;color:#f1ebdd}th,td{text-align:left;padding:8px 14px 8px 0;border-bottom:1px solid #46303a;vertical-align:top}.n{text-align:right;padding-right:0;font-variant-numeric:tabular-nums}td:nth-child(3){white-space:nowrap}
+.petit{font-size:15px;color:#c5b9b1}small{color:#d9a55c;font-size:13px}
 ul{list-style:none;padding:0;columns:190px;column-gap:20px;font-size:15px;line-height:1.7}li{overflow-wrap:anywhere;break-inside:avoid}
-@media(max-width:560px){h1{font-size:32px}table{font-size:15px}td,th{padding-right:10px}td:nth-child(3){white-space:normal}}
+@media(max-width:560px){h1{font-size:42px}h2{font-size:30px}table{font-size:15px}td,th{padding-right:10px}td:nth-child(3){white-space:normal}}

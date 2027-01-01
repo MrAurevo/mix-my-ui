@@ -17,7 +17,7 @@ fs.writeFileSync(new URL('credits.html',R),`<!doctype html>
 <meta name="referrer" content="no-referrer">
 <title>Credits, Mix My UI</title>
 <meta name="description" content="The authors, projects and licences behind the free pieces of Mix My UI.">
-<meta name="theme-color" content="#0a0a0c">
+<meta name="theme-color" content="#130c13">
 <link rel="icon" href="icon.svg"><link rel="stylesheet" href="credits.css"><script src="credits.js"></script>
 </head><body>
 <!-- écrit par outils/credits.mjs -->
