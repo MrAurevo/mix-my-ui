@@ -18,3 +18,5 @@ main a{color:#f0b45a;text-underline-offset:4px}main a:hover{color:#ffdca6}:focus
 .petit{font-size:15px;color:#c5b9b1}small{color:#d9a55c;font-size:13px}
 ul{list-style:none;padding:0;columns:190px;column-gap:20px;font-size:15px;line-height:1.7}li{overflow-wrap:anywhere;break-inside:avoid}
 @media(max-width:560px){h1{font-size:42px}h2{font-size:30px}table{font-size:15px}td,th{padding-right:10px}td:nth-child(3){white-space:normal}}
+dl{display:grid;gap:14px;margin:22px 0}dl div{display:grid;grid-template-columns:132px minmax(0,1fr);gap:4px 18px;align-items:baseline}dt{font:400 34px/1 "Mix Londrina","Arial Narrow",sans-serif;letter-spacing:.02em;color:#f0b45a;white-space:nowrap}dd{margin:0}sup{font-size:.62em;line-height:0;vertical-align:.55em}
+@media(max-width:520px){dl div{grid-template-columns:1fr}}
