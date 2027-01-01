@@ -14,7 +14,7 @@ const nomDe=(t,n)=>{const g=genre(n);return estAnim(t)?n?ANIM.nom(t,n):t2('Aucun
 /* les licences des pièces libres demandent de garder leur texte avec la pièce : le code copié dit où il est */
 const droits=()=>`<!-- ${t2('Textes des licences des pièces libres','Licence texts of the free pieces')}${t2(' :',':')} ${SITE}third-party-licenses.txt -->`;
 const origine=(t,n)=>{const p=genre(n)==='b'&&lib(t,n);return p?`${p.src}${p.par?t2(', par ',', by ')+p.par:''}, ${t2('licence '+p.lic,p.lic+' licence')}`:t2('créé ici','made here')};
-const placeDe=n=>APPS[APP].tel?'bas':genre(n)==='u'?USINE.place(USINE.style(num(n))):PLACE[n],placeNee=n=>genre(n)==='u'?USINE.place(USINE.style(num(n))):PLACE[n],tonFond=(n,r)=>{const K=couls(r),g=genre(n);if(g==='u')return USINE.avecCouleurs(K,()=>USINE.ton(USINE.style(num(n))));const t=g==='b'?lib('fond',n).ton:TON[n];if(!K||anime(n))return t;const l=REPEINT.clarte(peinte('fond',n,K));return l==null?t:l>.3?'clair':l<.14?'sombre':t};
+const placeDe=n=>APPS[APP].tel?'bas':APPS[APP].site?'haut':genre(n)==='u'?USINE.place(USINE.style(num(n))):PLACE[n],placeNee=n=>genre(n)==='u'?USINE.place(USINE.style(num(n))):PLACE[n],tonFond=(n,r)=>{const K=couls(r),g=genre(n);if(g==='u')return USINE.avecCouleurs(K,()=>USINE.ton(USINE.style(num(n))));const t=g==='b'?lib('fond',n).ton:TON[n];if(!K||anime(n))return t;const l=REPEINT.clarte(peinte('fond',n,K));return l==null?t:l>.3?'clair':l<.14?'sombre':t};
 /* COUR : les pièces en cours, pour que chaque morceau de page prenne le bon HTML */
 let COUR={},serie=0;const avec=(c,f)=>{const a=COUR;COUR=c;try{return f()}finally{COUR=a}};
 const ech=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
@@ -34,7 +34,7 @@ function pose(t,n,o={}){if(genre(n)==='u'){let h=enHTML(USINE.html(t,num(n)),'p'
  const m=o.z&&PLACEMAX[t],z=m?Math.min(1,m[0]/p.w,m[1]/p.H):1,st=(o.mot?`--mot:'${ech(o.mot).replace(/'/g,'’')}';`:'')+(z<.97?`zoom:${z.toFixed(2)}`:'');
  return `<div class="pl ${n}" data-p="${t}"${st?` style="${st}"`:''}>${h}</div>`}
 const enPlus=c=>AJOUTS.filter(([t])=>t!=='case'&&c[t]).map(s=>s[0]);
-const ecrans=n=>{const E=APPS[APP].ecrans,l=E.slice(0,n-1);return[...l,...(enPlus(COUR).length?[['En plus','plus']]:[]),E[11]]};
+const ecrans=n=>{const E=APPS[APP].ecrans,l=E.slice(0,Math.min(n,E.length)-1);return[...l,...(enPlus(COUR).length?[['En plus','plus']]:[]),E.at(-1)]};
 const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
 /* l'unité d'un curseur, collée au nombre en anglais */
 const uni=u=>LG!=='en'||!u?u:({' %':'%',' €':' €',' j':' d',' fois':' times'})[u]||u;
@@ -50,7 +50,7 @@ slider:(n,v,u=' %',min=0,max=100)=>(n=TX(n,APP),u=uni(u),genre(COUR.slider)==='b
 inter:(n,on)=>(n=TX(n,APP),genre(COUR.inter)==='b'?pose('inter',COUR.inter,{z:1,on,nom:n}):`<button class="inter" role="switch" aria-checked="${!!on}" aria-label="${n}"><i></i></button>`),
 ligne:(n,s,v,p,k)=>`<div class="ligne"><span><strong>${TX(n,APP)}</strong><small>${TX(s,APP)}</small></span><b${/%$/.test(v)?' class="pc"':''}>${TX(v,APP)}</b>${H.jauge(p,k)}</div>`,
 coche:(n,s,v,on)=>`<div class="ligne coche" data-go="${v}">${COUR.case?pose('case',COUR.case,{z:1,on,nom:TX(n,APP)}):H.inter(n,on)}<span><strong>${TX(n,APP)}</strong><small>${TX(s,APP)}</small></span><b>${TX(String(v).replace('.',',')+' Go')}</b></div>`,
-reg:(n,v,u,min,max)=>`<div class="reg"><strong>${TX(n,APP)}</strong>${H.slider(n,v,u,min,max)}<output>${v}${uni(u||' %')}</output></div>`,
+reg:(n,v,u,min,max)=>`<div class="reg"><strong>${TX(n,APP)}</strong>${H.slider(n,v,u,min,max)}<output>${v}${uni(u??' %')}</output></div>`,
 oui:(n,on)=>`<div class="reg seul"><strong>${TX(n,APP)}</strong>${H.inter(n,on)}</div>`,
 vue:(i,t,s,c,l,b,d)=>`<section class="vue"${i?' hidden':''}${b==='Nettoyer'?' data-somme':''}><div class="tete"><h2 class="ttl">${TX(t,APP)}</h2><p class="sub">${TX(s,APP)}</p>${H.chiffre(...c)}<p class="leg">${TX(l,APP)}</p>${H.bouton(b)}</div><div class="droite">${d}</div></section>`};
 const VUES=[
@@ -68,7 +68,9 @@ const VUES=[
  ()=>H.vue(11,'Réglages','Pour cette app',['2','/ 3'],'options activées','Enregistrer',H.choix(['Français','English'])+H.oui('Démarrer avec Windows',1)+H.oui('Me prévenir des mises à jour',1)+H.oui('Sons',0)+H.reg('Taille du texte',100,' %',80,140)+H.reg('Vérifier toutes les',6,' h',1,24))];
 const extras=()=>`<section class="vue extra" hidden>${enPlus(COUR).map(t=>pose(t,COUR[t])).join('')}</section>`;
 APPS.systeme={nom:'Outil pour PC',titre:'Hub Système',ecrans:ECRANS,vues:VUES};
-const CORPS=(n=5)=>[...APPS[APP].vues.slice(0,n-1),...(enPlus(COUR).length?[extras]:[]),APPS[APP].vues[11]].map(f=>f()).join('');
+const CORPS=(n=5)=>{const A=APPS[APP],V=A.vues,x=()=>A.site?`<section class="cadre" id="plus">${extras().replace(/^<section/,'<div').replace(/<\/section>$/,'</div>').replace(' hidden>','>')}</section>`:extras(),h=[...V.slice(0,Math.min(n,V.length)-1),...(enPlus(COUR).length?[x]:[]),V.at(-1)].map(f=>f()).join('');return A.site?`<main>${h}</main>${A.pied()}`:h};
+/* l'endroit où vont les écrans, et les classes de l'app */
+const OUCORPS=()=>APPS[APP].site?'.page':'.cadre',genreApp=()=>APPS[APP].tel?' tel':APPS[APP].site?' site':'',neeDe=c=>APPS[APP].tel||APPS[APP].site?` data-nee="${placeNee(c.menu)}"`:'';
 
 /* comportement de la maquette : menu, curseurs, choix, interrupteurs, nettoyage */
 function vie(){const $=(s,e=document)=>[...e.querySelectorAll(s)],en=document.documentElement.lang==='en',fr=n=>en?n.toFixed(1):n.toFixed(1).replace('.',',');
@@ -79,7 +81,7 @@ function vie(){const $=(s,e=document)=>[...e.querySelectorAll(s)],en=document.do
   if(b?.closest('[data-somme]')){const n=$('.coche').length?somme():parseFloat(b.closest('.vue').querySelector('.val').textContent.replace(',','.')),t0=performance.now();if(!n)return;b.disabled=true;(function f(t){const k=Math.min(1,Math.max(0,(t-t0)/1400));ecrit(n*(1-k)**3);if(k<1)return requestAnimationFrame(f);b.disabled=false;$('.coche').forEach(l=>{if(l.querySelector('[aria-checked=true],:checked')){l.dataset.go=0;l.querySelector('b').textContent=en?'0 GB':'0 Go'}})})(t0)}});
  document.addEventListener('submit',e=>e.preventDefault());document.addEventListener('change',e=>{if(e.target.closest('.coche'))ecrit(somme())});
  document.addEventListener('input',e=>{const r=e.target;if(r.type!=='range')return;r.parentNode.style.setProperty('--v',(r.value-r.min)/(r.max-r.min));const o=r.closest('.reg')?.querySelector('output');if(o)o.textContent=r.value+(r.dataset.u||'')});
- addEventListener('pointermove',e=>{const c=document.querySelector('.cadre'),r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')})}
+ addEventListener('pointermove',e=>{for(const c of $('.cadre')){const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}})}
 
 /* le menu : il montre l'écran cliqué, et ce qui n'a pas la place passe dans « Plus » */
 function adapte(){const m=document.querySelector('.menu'),l=document.querySelector('.liste'),p=document.querySelector('.plus');
@@ -94,6 +96,9 @@ function menu(){const l=document.querySelector('.liste');
  l.addEventListener('beforetoggle',()=>{const m=document.querySelector('.menu'),r=m.getBoundingClientRect(),q=document.querySelector('.plus span').getBoundingClientRect(),b=q.width?q:document.querySelector('.plus').getBoundingClientRect(),s=l.style,o=innerWidth>700?m.dataset.place:'bas';s.left=s.right=s.top=s.bottom='auto';
   if(o==='gauche'){s.left=r.right+10+'px';s.bottom=Math.max(20,innerHeight-b.bottom-20)+'px'}else{s.right=Math.max(20,innerWidth-b.right-30)+'px';if(o==='haut')s.top=r.bottom+10+'px';else s.bottom=innerHeight-r.top+10+'px'}});
  adapte();addEventListener('resize',adapte);document.fonts.ready.then(adapte);document.fonts.addEventListener('loadingdone',adapte)}
+
+/* sur un site, le menu va à la partie choisie au lieu de changer d'écran */
+const menuSite=()=>enCode(menu).replace("document.querySelectorAll('.vue').forEach((v,i)=>v.hidden=i!=b.dataset.vue);","(document.querySelectorAll('.vue')[b.dataset.vue]?.closest('section')||document.body).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});").replace("o=innerWidth>700?m.dataset.place:'bas'","o=m.dataset.place");
 
 /* réglages : on tourne la teinte de chaque couleur et on multiplie les arrondis */
 const tourne=(css,deg)=>!deg?css:css.replace(/(#|%23)([0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})(?![0-9a-z])/gi,(t,d,h)=>{const a=h.length===8?h.slice(6):h.length===4?h[3]:'';if(h.length<5)h=[...h.slice(0,3)].map(x=>x+x).join('');const[r,g,b]=[0,2,4].map(i=>parseInt(h.substr(i,2),16)/255),M=Math.max(r,g,b),m=Math.min(r,g,b),c=M-m;if(c<.02)return t;
@@ -128,12 +133,12 @@ const RE_POL=Object.keys(POLICES).map(k=>[k,new RegExp('(?<![\\w-])'+k+(/\w$/.te
 const polices=css=>{const f=RE_POL.filter(k=>k[1].test(css)).map(k=>'family='+POLICES[k[0]]);return f.length?`https://fonts.googleapis.com/css2?${f.join('&')}&display=swap`:''};
 const tonDe=(c,r={})=>r.fond?.m||tonFond(c.fond,r.fond),anime=n=>+n>30,verre=n=>+n>30&&+n<35;
 const moteurFond=(n,r={})=>anime(n)?`(()=>{const souris={x:.5,y:.5,X:.5,Y:.5};addEventListener('pointermove',e=>{souris.X=e.clientX/innerWidth;souris.Y=e.clientY/innerHeight});\nconst coul=${coul};\n${gpu}\n${boucle}\n${tourne(couls(r)?REPEINT.teinte(''+window['fond'+n],couls(r)[0]):''+window['fond'+n],r.t||0)}\nfond${n}(document.querySelector('.fond'))})();`:'';
-const moteurVerre=n=>verre(n)?`${lentille}\n{const f=()=>lentille(document.querySelector('.cadre'));f();addEventListener('resize',f)}`:'';
+const moteurVerre=n=>verre(n)&&!APPS[APP].site?`${lentille}\n{const f=()=>lentille(document.querySelector('.cadre'));f();addEventListener('resize',f)}`:'';
 const fondHTML=n=>genre(n)==='b'?`<div class="fond pl ${n}" data-p="fond">${lib('fond',n).h.replaceAll('§','-f')}</div>`:anime(n)?'<canvas class="fond"></canvas>':'<div class="fond"></div>';
 const cssTout=(c,r)=>TOUT.map(([t])=>cssDe(t,c[t],r[t])).join('');
 const LISTE=()=>`<div class="liste" id="liste" popover>${H.plus().replace('class=','hidden class=')}</div>`;
 /* la mise en page : une app de téléphone est toujours en une colonne ; les autres y passent sous 700 px de large */
-const structure=()=>{const l=STRUCTURE.trimEnd().split('\n'),t=l.filter(x=>x.startsWith('.app.tel')),n=l.filter(x=>!x.startsWith('.app.tel'));return APPS[APP].tel?l.join('\n'):[...n,'@media(max-width:700px){','.titre b{position:static!important;translate:none!important;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.titre .fen{flex:none}',...t.map(x=>x.replace('.app.tel .fen{display:none}','').replaceAll('.app.tel','.app:not(.tel)').replaceAll('data-nee','data-place')),'}'].join('\n')};
+const structure=()=>{const l=STRUCTURE.trimEnd().split('\n'),t=l.filter(x=>x.startsWith('.app.tel')),n=l.filter(x=>!x.startsWith('.app.tel'));return APPS[APP].site?[...n.filter(x=>!x.startsWith('html,body')),CSS_SITE].join('\n'):APPS[APP].tel?l.join('\n'):[...n,'@media(max-width:700px){','.titre b{position:static!important;translate:none!important;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.titre .fen{flex:none}',...t.map(x=>x.replace('.app.tel .fen{display:none}','').replaceAll('.app.tel','.app:not(.tel)').replaceAll('data-nee','data-place')),'}'].join('\n')};
 function page(c,r,nb=5,titre=TX(APPS[APP].titre,APP)){return avec(c,()=>{const fin='</scr'+'ipt>';
  return `<!doctype html><html lang="${LG}"${SON?` data-son="${SON}"`:''}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${titre}</title>
 ${TOUT.some(([t])=>genre(c[t])==='b')?droits()+'\n':''}<link id="polices" rel="stylesheet" href="${polices(cssTout(c,r)).replace(/&/g,'&amp;')}">
@@ -142,19 +147,17 @@ ${structure()}
 </style>
 ${TOUT.filter(([t])=>c[t]).map(([t,n])=>`<style id="s-${t}">/* ${TRX(n)}${t2(' :',':')} ${c[t]}, ${nomDe(t,c[t])}, ${origine(t,c[t])} */
 ${cssDe(t,c[t],r[t]).replace(/}(?=[^}])/g,'}\n')}</style>`).join('\n')}
-</head><body>${+c.chiffre===32?FILTRE32:''}
-<div class="app ${tonDe(c,r)}${APPS[APP].tel?' tel':''}">${fondHTML(c.fond)}
-<header class="titre"><b>${titre}</b>${H.fen}</header>
+${APPS[APP].site?`<style id="plat">${aPlat(c)}</style>`:''}</head><body>${+c.chiffre===32?FILTRE32:''}
+<div class="app ${tonDe(c,r)}${genreApp()}">${fondHTML(c.fond)}
+<header class="titre"><b>${titre}</b>${APPS[APP].site?'':H.fen}</header>
 <div class="corps ${placeDe(c.menu)}">
-<nav class="menu" data-place="${placeDe(c.menu)}"${APPS[APP].tel?` data-nee="${placeNee(c.menu)}"`:''} aria-label="Menu">${H.menu(nb)}</nav>
-<main class="cadre txt">
-${CORPS(nb)}
-</main></div>${LISTE()}</div>
+<nav class="menu" data-place="${placeDe(c.menu)}"${neeDe(c)} aria-label="Menu">${H.menu(nb)}</nav>
+${APPS[APP].site?`<div class="page txt">\n${CORPS(nb)}\n</div>`:`<main class="cadre txt">\n${CORPS(nb)}\n</main>`}</div>${LISTE()}</div>
 <script>
 ${enCode(vie)}
 ${enCode(adapte)}
-${enCode(menu)}
-vie();menu();${SON?`
+${APPS[APP].site?menuSite()+'\n'+enCode(site):enCode(menu)}
+vie();menu();${APPS[APP].site?'site();':''}${SON?`
 ${enCode(sons)}
 sons();`:''}${bouge(c)?`
 ${enCode(gestes)}
@@ -247,7 +250,7 @@ A full-width screen, with the same pieces (to put inside .cadre, with the other 
 ${large(c)}
 \`\`\`
 `;
-const consigne=(c,html)=>t2(consigneFR,consigneEN)(c,html);
+const consigne=(c,html)=>APPS[APP].site?consigneSite(c,html):t2(consigneFR,consigneEN)(c,html);
 const EX={fond:n=>fondHTML(n),cadre:()=>'<main class="cadre">…</main>',titre:()=>`<header class="titre"><b>${TX('Mon app')}</b>${H.fen}</header>`,menu:(n,nb)=>`<nav class="menu" data-place="${placeNee(n)}" aria-label="Menu">${H.menu(nb)}</nav>\n${LISTE()}\n<script>\n${enCode(adapte)}\n${enCode(menu)}\nmenu();\n</scr`+'ipt>',texte:()=>`<div class="txt"><h2 class="ttl">${TX('Titre')}</h2><p>${TX('Texte')}</p></div>`,chiffre:()=>H.chiffre('7,9','Go'),bouton:()=>H.bouton('Nettoyer'),choix:()=>H.choix(['Calme','Normal','À fond'],1),slider:()=>H.slider('Volume',45),jauge:()=>H.jauge(60),inter:()=>H.inter('Sons',1)};
 /* une seule pièce, avec juste ce qu'il lui faut */
 function consignePiece(t,n,r={},nb=5){if(estAnim(t))return consigneAnim(t,n,r);const css=cssDe(t,n,r),b=genre(n)==='b'||!EX[t],base=STRUCTURE.split('\n').filter(l=>b?l.startsWith('.pl')||(t==='fond'&&l.startsWith('.fond')):l.startsWith('*{')||l.startsWith('button')||l.startsWith('svg.ic')||(t==='titre'&&l.startsWith('.fen'))||l.startsWith('.'+t)||(t==='menu'&&l.startsWith('.liste'))).join('\n'),nom=TOUT.find(s=>s[0]===t)[1];

@@ -118,7 +118,7 @@ select option,select optgroup{background:#22161f;color:var(--txt)}
  #calme p{display:none}#outil #calme{padding:0;border:0;background:none;margin:3px 0 6px}#calme .b{width:100%;justify-content:center}
  #outil.plein{grid-template-rows:auto minmax(0,1fr) auto}#outil.plein>#sec,#outil.plein>#choixp{display:none}
  .pop{inset:auto 0 0 0!important;width:100%;max-width:560px;margin:0 auto;max-height:82dvh;border-radius:14px 14px 0 0;padding-bottom:max(18px,env(safe-area-inset-bottom))}
- #tiroir>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}#tiroir #autres{display:flex}#tiroir #langue{width:max-content;margin-top:12px}#tiroir #bar{padding:0;gap:10px}#tiroir #comp{margin:0}#tiroir #nb{margin:14px 0 0;display:flex}#tiroir #lapp,#tiroir #bar label{min-height:36px}#tiroir .b{min-height:40px}#tiroir #lapp{margin-top:14px}
+ #tiroir>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}#tiroir #autres{display:flex}#tiroir #langue{width:max-content;margin-top:12px}#tiroir #bar{padding:0;gap:10px}#tiroir #comp{margin:0}#tiroir #nb{margin:14px 0 0;display:flex}#tiroir #lapp,#tiroir #bar label{min-height:36px}#tiroir .b{min-height:40px}#tiroir #lapp{margin-top:14px}#tiroir #sorte{width:max-content;margin-top:14px}
  #dit{right:16px;left:16px;text-align:center}
 }
 /* téléphone couché : aperçu à gauche, choix à droite */
