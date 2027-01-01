@@ -2,7 +2,7 @@
    essaiMasse({n:60,lg:'en'}) ; le résultat est dans window.RES. Ne touche pas au mélange affiché. */
 async function essaiMasse({n=40,lg='en',par=4,graine=1,taille=[1180,780],fixe=null,ecrans=99}={}){
  let g=graine*7919;const al=()=>(g=(g*1103515245+12345)&0x7fffffff)/0x7fffffff,pr=a=>a[Math.floor(al()*a.length)];
- const TYPESX=['fond','cadre','titre','menu','texte','chiffre','bouton','choix','slider','jauge','inter'],PLUSX=['case','chargement','champ','barre','notification','infobulle','carte','formulaire','tableau','deroule','calendrier','dialogue','graphique','avatar','pagination','lecteur'];
+ const TYPESX=['fond','cadre','titre','menu','texte','chiffre','bouton','choix','slider','jauge','inter'],PLUSX=['case','chargement','champ','barre','notification','infobulle','carte','formulaire','tableau','deroule','calendrier','dialogue','graphique','avatar','pagination','lecteur','survol','clic','entree','continu'];
  await Promise.all([...TYPESX,...PLUSX].map(ESSAI.charger));
  const apps=Object.keys(APPS),RES=window.RES={fait:0,n,fin:false,pb:[],err:[]},FR=/[éèêàùçœ]|\b(de|du|des|les|une?|sur|avec|pour|dans|ton|tes|ta|Accueil|Nettoyage|Réglages|Fermer|Valider|Annuler|Go|Mo|heures?|jours?)\b/;
  const todo=Array.from({length:n},(_,i)=>{const c={};for(const t of TYPESX)c[t]=pr(ESSAI.liste(t)).id;for(const t of PLUSX)if(al()<.35)c[t]=pr(ESSAI.liste(t)).id;Object.assign(c,fixe?fixe(i,al):{});const num=v=>/^\d+$/.test(v)?+v:v;for(const t in c)c[t]=num(c[t]);return{i,c,app:apps[i%apps.length],nb:pr([3,5,8,10])}});

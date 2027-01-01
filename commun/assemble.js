@@ -7,10 +7,10 @@ const ECRANS=[['Accueil','accueil'],['Nettoyage','nettoyage'],['Disque','disque'
 /* SON : l'ensemble de sons choisi, vide = silence */
 let SON='';const APPS={};let APP='systeme';const appli=k=>{if(APPS[k])APP=k};
 /* D'où vient une pièce : un nombre = faite à la main ici, u… = sortie de la fabrique, b… = bibliothèque libre (dossier biblio) */
-const AJOUTS=[['case','Case à cocher'],['chargement','Chargement'],['champ','Champ de texte'],['barre','Groupe de boutons'],['notification','Notification'],['infobulle','Infobulle'],['carte','Carte'],['formulaire','Formulaire'],['tableau','Tableau'],['deroule','Liste déroulante'],['calendrier','Calendrier'],['dialogue','Fenêtre de dialogue'],['graphique','Graphique'],['avatar','Avatar et badge'],['pagination','Pagination'],['lecteur','Lecteur audio']],TOUT=[...SECTIONS,...AJOUTS];
-const BIBLIO={},genre=n=>!n?'':n[0]==='u'?'u':n[0]==='b'?'b':'m',num=n=>+String(n).slice(1),lib=(t,n)=>BIBLIO[t]?.get(n);
+const AJOUTS=[['case','Case à cocher'],['chargement','Chargement'],['champ','Champ de texte'],['barre','Groupe de boutons'],['notification','Notification'],['infobulle','Infobulle'],['carte','Carte'],['formulaire','Formulaire'],['tableau','Tableau'],['deroule','Liste déroulante'],['calendrier','Calendrier'],['dialogue','Fenêtre de dialogue'],['graphique','Graphique'],['avatar','Avatar et badge'],['pagination','Pagination'],['lecteur','Lecteur audio']],TOUT=[...SECTIONS,...ANIMS,...AJOUTS],estAnim=t=>ANIMS.some(a=>a[0]===t),bouge=c=>ANIMS.some(([t])=>c[t]);
+const BIBLIO={},genre=n=>!n?'':n[0]==='u'?'u':n[0]==='b'?'b':n[0]==='a'?'a':'m',num=n=>+String(n).slice(1),lib=(t,n)=>BIBLIO[t]?.get(n);
 const range=(t,L)=>{if(t==='bouton')L=L.map(retouche);BIBLIO[t]=new Map(L.map(p=>[p.id,p]))};
-const nomDe=(t,n)=>{const g=genre(n);return g==='u'?TRX(USINE.nom(num(n))):g==='b'?lib(t,n)?.nom||n:TRX(NOMS[n])||t2('Aucun','None')};
+const nomDe=(t,n)=>{const g=genre(n);return estAnim(t)?n?ANIM.nom(t,n):t2('Aucune','None'):g==='u'?TRX(USINE.nom(num(n))):g==='b'?lib(t,n)?.nom||n:TRX(NOMS[n])||t2('Aucun','None')};
 /* les licences des pièces libres demandent de garder leur texte avec la pièce : le code copié dit où il est */
 const droits=()=>`<!-- ${t2('Textes des licences des pièces libres','Licence texts of the free pieces')}${t2(' :',':')} ${SITE}third-party-licenses.txt -->`;
 const origine=(t,n)=>{const p=genre(n)==='b'&&lib(t,n);return p?`${p.src}${p.par?t2(', par ',', by ')+p.par:''}, ${t2('licence '+p.lic,p.lic+' licence')}`:t2('créé ici','made here')};
@@ -113,7 +113,7 @@ function force(t,css,K){const x=USINE.outils.deuxTons(K[0]);let q=css.replace(/(
  if(t==='cadre'){const s=USINE.outils.sur(K[0]),n=s!=='#ffffff';return css+`.cadre{background-color:${K[0]};background-image:none;color-scheme:${n?'light':'dark'};--ink:${n?'#14161c':'#fff'};--doux:${n?'#2f3440':'#e6e9f0'}}`}
  q=REPEINT.peint(css,K);if(q!==css&&!/^(titre|menu|texte|chiffre)$/.test(t))return q;
  return css+({titre:`.titre{color:${x}}`,menu:`.menu [aria-current]{color:${x}}`,texte:`.ttl{color:${x}}`,chiffre:`.chiffre .val{color:${x}}`,jauge:`.jauge i{background:${x}}`,slider:`.slider .plein,.slider .rond{background:${x}}`,bouton:`.bouton{background:${K[0]};color:${USINE.outils.sur(K[0])}}`,choix:`.choix [aria-pressed=true]{background:${K[0]};color:${USINE.outils.sur(K[0])}}`,inter:`.inter[aria-checked=true]{background:${K[0]}}`,fond:`.fond{background:${K[0]}}`}[t]||'')}
-const peinte=(t,n,K)=>{const g=genre(n);if(g==='b'){const p=lib(t,n);return K?REPEINT.peint(p.c,K):p.c}
+const peinte=(t,n,K)=>{const g=genre(n);if(g==='a')return ANIM.css(t,n,K);if(g==='b'){const p=lib(t,n);return K?REPEINT.peint(p.c,K):p.c}
  const base=()=>(g==='u'?USINE.css(t,num(n)).replaceAll('.@',`.${n}[data-p=${t}]`):PIECES[t][n]).replaceAll('§','');if(!K)return base();
  const q=g==='u'?USINE.avecCouleurs(K,base):t==='cadre'?base():REPEINT.peint(base(),K);if(q!==base())return q;
  if(g==='m'&&t==='cadre'){const p=REPEINT.peint(q,K);return REPEINT.principale(q)&&p!==q&&REPEINT.colore(q)?p:force(t,q,K)}return anime(n)&&t==='fond'?q:force(t,q,K)};
@@ -156,7 +156,9 @@ ${enCode(adapte)}
 ${enCode(menu)}
 vie();menu();${SON?`
 ${enCode(sons)}
-sons();`:''}
+sons();`:''}${bouge(c)?`
+${enCode(gestes)}
+gestes();`:''}
 ${fin}
 ${anime(c.fond)?`<script>\n${enCode(moteurFond(c.fond,r.fond))}\n${fin}\n`:''}${verre(c.cadre)?`<script>\n${enCode(moteurVerre(c.cadre))}\n${fin}\n`:''}</body></html>`})}
 /* un écran pleine largeur, avec les pièces choisies : il part avec la consigne */
@@ -173,14 +175,14 @@ const consigneFR=(c,html)=>`Voici le modèle d'interface que je veux dans mon ap
 Règles :
 - Garde les couleurs, les polices, les ombres, les arrondis et les animations exactement comme dans le code. N'ajoute aucun autre style.
 - Chaque type de pièce a sa classe et son bloc <style>. Pour un nouvel écran, réutilise ces classes au lieu d'en inventer :
-${TOUT.filter(([t])=>c[t]).map(([t,n])=>`  .${genre(c[t])==='b'||AJOUTS.some(a=>a[0]===t)?`pl.${c[t]}`:t==='texte'?'txt et .ttl':t} : ${n.toLowerCase()} (${nomDe(t,c[t])}, ${origine(t,c[t])})`).join('\n')}
+${TOUT.filter(([t])=>c[t]&&!estAnim(t)).map(([t,n])=>`  .${genre(c[t])==='b'||AJOUTS.some(a=>a[0]===t)?`pl.${c[t]}`:t==='texte'?'txt et .ttl':t} : ${n.toLowerCase()} (${nomDe(t,c[t])}, ${origine(t,c[t])})`).join('\n')}
 - Un bloc de classe « pl » est une pièce complète : recopie tout son HTML, change seulement les mots, et donne un nouveau numéro à ses id, for et name à chaque copie.${TOUT.some(([t])=>genre(c[t])==='b')?"\n- Garde les commentaires qui citent l'auteur et la licence des pièces libres.":''}
 - Le menu se place ${{gauche:'à gauche',haut:'en haut',bas:'en bas'}[placeDe(c.menu)]} (classe « ${placeDe(c.menu)} » sur .corps, data-place sur .menu).
 - Le menu s'adapte au nombre d'écrans. Pour chaque écran de mon app : un <button data-vue="0, 1, 2…"> avec une icône et un <span> dans .menu, et une <section class="vue"> dans le même ordre. Ne change pas le CSS du menu : la fonction adapte() range dans « Plus » ce qui n'a pas la place. Rappelle-la si tu ajoutes un écran en cours de route.
 - Sous 700 px de large, le modèle passe en une seule colonne avec le menu en bas : c'est le bloc @media(max-width:700px). Garde-le, même pour une app de bureau.
 - Les couleurs en light-dark() s'adaptent au fond et au cadre : garde les classes clair ou sombre de .app et le color-scheme du cadre.
 - Un curseur ou une jauge se règle avec la variable --v, de 0 à 1.
-${SON?"- Les sons viennent de la fonction sons(), sans fichier. L'attribut data-son de <html> choisit l'ensemble ; vide = silence.\n":''}- Garde l'accès au clavier, les aria-label et le respect de « réduire les animations ».
+${SON?"- Les sons viennent de la fonction sons(), sans fichier. L'attribut data-son de <html> choisit l'ensemble ; vide = silence.\n":''}${bouge(c)?`- Les animations choisies : ${ANIMS.filter(([t])=>c[t]).map(([t,n])=>`${n.toLowerCase()} (${nomDe(t,c[t])})`).join(' ; ')}. Chacune a son bloc <style>. La fonction gestes() ajoute les calques de lumière <u class="fx">, la classe « appui » au clic et la classe « arrive » à l'écran qui s'ouvre (dès qu'une .vue perd son attribut hidden) : garde-la et appelle-la une seule fois, elle suit aussi les pièces ajoutées plus tard.\n`:''}- Garde l'accès au clavier, les aria-label et le respect de « réduire les animations ».
 
 Pour que ça tienne avec le vrai contenu :
 - Un écran avec beaucoup de contenu (liste longue, tableau, onglets) ne rentre pas dans les deux colonnes : utilise <section class="vue large">, montré après le modèle. Les deux colonnes restent pour les écrans qui ont un chiffre important à montrer.
@@ -212,14 +214,14 @@ Rules:
 - Keep the colours, fonts, shadows, rounded corners and animations exactly as they are in the code. Add no other style.
 - The class names are in French. Keep them as they are: the styles and the scripts depend on them.
 - Each type of piece has its own class and its own <style> block. For a new screen, reuse these classes instead of inventing new ones:
-${TOUT.filter(([t])=>c[t]).map(([t,n])=>`  .${genre(c[t])==='b'||AJOUTS.some(a=>a[0]===t)?`pl.${c[t]}`:t==='texte'?'txt and .ttl':t}: ${TRX(n).toLowerCase()} (${nomDe(t,c[t])}, ${origine(t,c[t])})`).join('\n')}
+${TOUT.filter(([t])=>c[t]&&!estAnim(t)).map(([t,n])=>`  .${genre(c[t])==='b'||AJOUTS.some(a=>a[0]===t)?`pl.${c[t]}`:t==='texte'?'txt and .ttl':t}: ${TRX(n).toLowerCase()} (${nomDe(t,c[t])}, ${origine(t,c[t])})`).join('\n')}
 - A block with the class "pl" is a complete piece: copy all of its HTML, change only the words, and give its id, for and name attributes a new number in each copy.${TOUT.some(([t])=>genre(c[t])==='b')?"\n- Keep the comments that credit the author and the licence of the free pieces.":''}
 - The menu sits ${{gauche:'on the left',haut:'at the top',bas:'at the bottom'}[placeDe(c.menu)]} (class "${placeDe(c.menu)}" on .corps, data-place on .menu).
 - The menu adapts to the number of screens. For each screen of my app: one <button data-vue="0, 1, 2…"> with an icon and a <span> inside .menu, and one <section class="vue"> in the same order. Do not change the menu's CSS: the adapte() function moves whatever does not fit into "More". Call it again if you add a screen later.
 - Below 700 px wide, the model switches to a single column with the menu at the bottom: that is the @media(max-width:700px) block. Keep it, even for a desktop app.
 - Colours in light-dark() follow the background and the panel: keep the class clair (light) or sombre (dark) on .app, and the panel's color-scheme.
 - A slider or a gauge is set with the --v variable, from 0 to 1.
-${SON?"- Sounds come from the sons() function, with no audio file. The data-son attribute on <html> picks the set; empty = silence.\n":''}- Keep keyboard access, the aria-labels and the support for "reduce motion".
+${SON?"- Sounds come from the sons() function, with no audio file. The data-son attribute on <html> picks the set; empty = silence.\n":''}${bouge(c)?`- The chosen animations: ${ANIMS.filter(([t])=>c[t]).map(([t,n])=>`${TRX(n).toLowerCase()} (${nomDe(t,c[t])})`).join('; ')}. Each has its own <style> block. The gestes() function adds the light layers <u class="fx">, the class "appui" on click and the class "arrive" on the screen that opens (as soon as a .vue loses its hidden attribute): keep it and call it only once, it also follows pieces added later.\n`:''}- Keep keyboard access, the aria-labels and the support for "reduce motion".
 
 To make it hold with real content:
 - A screen with a lot of content (long list, table, tabs) does not fit in the two columns: use <section class="vue large">, shown after the model. Keep the two columns for screens that have one important number to show.
@@ -248,7 +250,7 @@ ${large(c)}
 const consigne=(c,html)=>t2(consigneFR,consigneEN)(c,html);
 const EX={fond:n=>fondHTML(n),cadre:()=>'<main class="cadre">…</main>',titre:()=>`<header class="titre"><b>${TX('Mon app')}</b>${H.fen}</header>`,menu:(n,nb)=>`<nav class="menu" data-place="${placeNee(n)}" aria-label="Menu">${H.menu(nb)}</nav>\n${LISTE()}\n<script>\n${enCode(adapte)}\n${enCode(menu)}\nmenu();\n</scr`+'ipt>',texte:()=>`<div class="txt"><h2 class="ttl">${TX('Titre')}</h2><p>${TX('Texte')}</p></div>`,chiffre:()=>H.chiffre('7,9','Go'),bouton:()=>H.bouton('Nettoyer'),choix:()=>H.choix(['Calme','Normal','À fond'],1),slider:()=>H.slider('Volume',45),jauge:()=>H.jauge(60),inter:()=>H.inter('Sons',1)};
 /* une seule pièce, avec juste ce qu'il lui faut */
-function consignePiece(t,n,r={},nb=5){const css=cssDe(t,n,r),b=genre(n)==='b'||!EX[t],base=STRUCTURE.split('\n').filter(l=>b?l.startsWith('.pl')||(t==='fond'&&l.startsWith('.fond')):l.startsWith('*{')||l.startsWith('button')||l.startsWith('svg.ic')||(t==='titre'&&l.startsWith('.fen'))||l.startsWith('.'+t)||(t==='menu'&&l.startsWith('.liste'))).join('\n'),nom=TOUT.find(s=>s[0]===t)[1];
+function consignePiece(t,n,r={},nb=5){if(estAnim(t))return consigneAnim(t,n,r);const css=cssDe(t,n,r),b=genre(n)==='b'||!EX[t],base=STRUCTURE.split('\n').filter(l=>b?l.startsWith('.pl')||(t==='fond'&&l.startsWith('.fond')):l.startsWith('*{')||l.startsWith('button')||l.startsWith('svg.ic')||(t==='titre'&&l.startsWith('.fen'))||l.startsWith('.'+t)||(t==='menu'&&l.startsWith('.liste'))).join('\n'),nom=TOUT.find(s=>s[0]===t)[1];
  return `${t2(`Ajoute cette pièce à mon app, à l'identique : ${nom.toLowerCase()}, modèle ${n} (${nomDe(t,n)}, ${origine(t,n)}).
 Garde les couleurs, la police, les ombres et les animations exactement comme dans le code.${b?' Recopie tout le HTML du bloc et change seulement les mots.':''}${!b&&(t==='slider'||t==='jauge')?' La valeur se règle avec la variable --v, de 0 à 1.':''}${!b&&t==='slider'?' À chaque changement du champ range, recopie sa valeur dans --v.':''}${t==='menu'?' Mets un <button data-vue> par écran de mon app, et une <section class="vue"> par écran dans le même ordre. La fonction adapte() range dans « Plus » ce qui n’a pas la place.':''}`,
 `Add this piece to my app, exactly as it is: ${TRX(nom).toLowerCase()}, model ${n} (${nomDe(t,n)}, ${origine(t,n)}).
@@ -265,6 +267,30 @@ ${t==='chiffre'&&+n===32?FILTRE32+'\n':''}${avec({[t]:n},()=>t==='fond'?`<div cl
 ${t==='fond'&&anime(n)?`<script>\n${enCode(moteurFond(n,r))}\n</scr`+'ipt>\n':''}\`\`\`
 `}
 
+/* une animation seule : ses règles, et la fonction qui la fait vivre */
+function consigneAnim(t,n,r){const nom=ANIMS.find(a=>a[0]===t)[1];return `${t2(`Ajoute cette animation à mon app, à l'identique : ${nom.toLowerCase()}, « ${nomDe(t,n)} », modèle ${n}.
+- Mets la classe app sur le bloc qui contient toute l'app.
+- Elle vise ces classes : .bouton, .menu button, .choix button, .inter, .chiffre, .jauge, et .vue pour un écran (avec .tete à gauche et .droite pour les lignes). Mets-les sur mes éléments, ou remplace-les dans le CSS et dans gestes() par les miennes.
+- Ne change ni les durées, ni les courbes, ni les couleurs. Appelle gestes() une seule fois, quand la page est prête.
+- Garde le respect de « réduire les animations ».`,`Add this animation to my app, exactly as it is: ${TRX(nom).toLowerCase()}, "${nomDe(t,n)}", model ${n}.
+- Put the class app on the block that holds the whole app.
+- It targets these classes (their names are in French): .bouton (button), .menu button, .choix button (tabs), .inter (switch), .chiffre (big number), .jauge (gauge), and .vue for a screen (with .tete on the left and .droite for the rows). Put them on my elements, or replace them with mine in the CSS and in gestes().
+- Do not change the durations, the curves or the colours. Call gestes() only once, when the page is ready.
+- Keep the support for "reduce motion".`)}
+
+\`\`\`html
+<style>
+/* ${nomDe(t,n)}, ${origine(t,n)} */
+${cssDe(t,n,r).replace(/}(?=[^}])/g,'}\n')}
+</style>
+<div class="app">…</div>
+<script>
+${enCode(gestes)}
+gestes();
+</scr`+`ipt>
+\`\`\`
+`}
+
 /* ---- la feuille CSS seule, avec les couleurs en tête : on en change une, la pièce suit ---- */
 function feuilleCSS(c,r){const V=[],hors=/url\("[^"]*"\)|@property[^{]+\{[^}]*\}|#[0-9a-f]{3,8}(?![0-9a-z_-])/gi,long=h=>(h.length<6?'#'+[...h.slice(1)].map(x=>x+x).join(''):h).toLowerCase();
  const corps=TOUT.filter(([t])=>c[t]).map(([t,n])=>{let css=cssDe(t,c[t],r[t]);const L=new Map;for(const m of css.matchAll(hors))if(m[0][0]==='#'&&!/^#(.)\1*$/.test(m[0])){const h=long(m[0]);if(h.length===7&&REPEINT.hsl(REPEINT.lit(h)).c>.05)L.set(h,(L.get(h)||0)+1)}
@@ -272,9 +298,9 @@ function feuilleCSS(c,r){const V=[],hors=/url\("[^"]*"\)|@property[^{]+\{[^}]*\}
   return`/* ===== ${TRX(n)}${t2(' :',':')} ${c[t]}, ${nomDe(t,c[t])}, ${origine(t,c[t])} ===== */\n${css.replace(/}(?=[^}])/g,'}\n')}`}),tout=cssTout(c,r),P=polices(tout),base=structure();
  return`${P?`@import url("${P}");\n`:''}${t2(`/* Mélange fait avec ${NOM}.
    Mets la classe « app ${tonDe(c,r)} » sur le bloc qui contient toute l'app. Les classes sont celles du HTML copié.
-   Pour changer une couleur, change-la ici : la pièce suit. Les nuances calculées à partir d'elle gardent leur valeur.${anime(c.fond)?'\n   Le fond animé est dessiné par du code : il est dans « Enregistrer le HTML », pas ici.':''} */`,`/* Mix made with ${NOM}.
+   Pour changer une couleur, change-la ici : la pièce suit. Les nuances calculées à partir d'elle gardent leur valeur.${anime(c.fond)?'\n   Le fond animé est dessiné par du code : il est dans « Enregistrer le HTML », pas ici.':''}${bouge(c)?'\n   Les animations ont besoin de la fonction gestes(), dans « Enregistrer le HTML ».':''} */`,`/* Mix made with ${NOM}.
    Put the class "app ${tonDe(c,r)}" on the block that holds the whole app. The classes are those of the copied HTML, and their names are in French.
-   To change a colour, change it here: the piece follows. Shades computed from it keep their value.${anime(c.fond)?'\n   The animated background is drawn by code: it is in "Save the HTML", not here.':''} */`)}
+   To change a colour, change it here: the piece follows. Shades computed from it keep their value.${anime(c.fond)?'\n   The animated background is drawn by code: it is in "Save the HTML", not here.':''}${bouge(c)?'\n   The animations need the gestes() function, found in "Save the HTML".':''} */`)}
 :root{
 ${V.map(([v,h,n],i)=>`  ${v}:${h};${i&&V[i-1][2]===n?'':` /* ${TRX(n)} */`}`).join('\n')}
 }

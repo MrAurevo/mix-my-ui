@@ -38,7 +38,7 @@ select option,select optgroup{background:#16161a;color:var(--txt)}
 /* rayons */
 #sec{padding:8px;overflow:hidden auto;display:flex;flex-direction:column;gap:2px;min-height:0}
 #sec>div{position:relative;flex:none}#sec button{overflow-wrap:anywhere;text-align:left;padding:7px 10px;border-radius:8px;display:block}#sec>div>button:first-child{width:100%;padding-right:30px}
-#sec button:hover{background:var(--bt)}#sec strong{font-weight:600}#sec small{display:block;font-size:13px;color:var(--gris)}#sec em{display:block;font-style:normal;font-size:12.5px;color:var(--bleu)}
+#sec button:hover{background:var(--bt)}#sec strong{font-weight:600}#sec small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13px;color:var(--gris)}#sec em{display:block;font-style:normal;font-size:12.5px;color:var(--bleu)}
 #sec [aria-current]{background:linear-gradient(90deg,rgba(224,53,69,.34),rgba(224,53,69,.1))!important;box-shadow:inset 3px 0 0 var(--rouge),inset 0 0 0 1px rgba(224,53,69,.35)}#sec [aria-current] small{color:#d5d9e2}
 #sec .cad{position:absolute;right:3px;top:4px;width:28px;height:28px;padding:5px;opacity:.5}#sec .cad:hover,#sec .cad[aria-pressed=true],#sec .cad:focus-visible{opacity:1}#sec .cad[aria-pressed=true]{color:#ffc46b}
 .cad svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;display:block}

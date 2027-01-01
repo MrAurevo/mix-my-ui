@@ -57,6 +57,7 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;str
 .bouton{text-align:center;white-space:nowrap}
 .menu button{white-space:nowrap}
 [hidden]{display:none!important}
+u.fx{display:none}
 .choix:has(>:nth-child(6)){flex-wrap:wrap;height:auto;max-width:100%}.choix:has(>:nth-child(6))>button{flex:1 0 auto;width:auto;padding-inline:10px}
 .bouton.bouton{max-width:100%;white-space:normal;overflow-wrap:break-word}
 .defile{overflow:auto;min-height:0;scrollbar-width:thin}.defile>.ligne{flex:none;min-height:56px}.pl .defile{max-height:min(420px,55vh)}.defile>table{width:100%}.pl[data-p=tableau]:has(.defile),.pl[data-p=tableau]:has(.defile)>.k{width:100%;max-width:none}
