@@ -7,6 +7,9 @@ const CSS_SITE=`html{height:auto;overflow:hidden auto}body{min-height:100vh;over
 .site .page,.site main{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
 .site .titre b{font-size:20px}
 .site .menu{--max:0}.site .menu[data-nee=gauche]{display:flex!important;flex-flow:row nowrap!important;width:auto!important;height:auto!important;max-width:100%!important;align-self:auto!important;margin:0!important;padding:6px!important;gap:4px!important;clip-path:none!important;aspect-ratio:auto!important}.site .menu[data-nee=gauche] button{flex:0 0 auto!important;width:auto!important;height:44px!important;min-height:0!important;margin:0!important;padding:0 15px!important;display:flex!important;align-items:center;justify-content:center;gap:9px!important;position:relative!important;inset:auto!important;transform:none!important;rotate:none!important;clip-path:none!important}.site .menu[data-nee=gauche] button>:not(.fx){position:static!important;transform:none!important}
+.site .menu[data-nee=gauche] button>span{opacity:1!important}
+.site .menu button{min-width:max-content!important}
+.site a.bouton{display:inline-block;text-decoration:none}
 .site .vue{display:block;height:auto}.site .vue[hidden]{display:none}.site .vue.extra{display:flex;overflow:visible}
 .site .ttl{white-space:normal;text-wrap:balance}.site .tete{width:100%;min-height:0;padding-bottom:24px}.site .tete .sub{max-width:62ch}
 .site .vue.accroche{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:30px 56px;align-items:center;padding:26px 0}.site .accroche .tete{padding:0}.site .accroche .ttl{font-size:min(58px,10.5cqw);line-height:1.08}.site .accroche .sub{padding:16px 0 26px;font-size:1.15em;line-height:1.45}
@@ -23,6 +26,8 @@ const CSS_SITE=`html{height:auto;overflow:hidden auto}body{min-height:100vh;over
 .site form{display:grid;gap:14px;padding-top:20px}.site form label{display:grid;gap:6px;font-weight:600}.site :is(input:not([type]),input[type=email],textarea).saisie{width:100%;padding:11px 13px;font:inherit;font-weight:400;color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 55%,#0000);border-radius:8px;background:color-mix(in srgb,var(--ink) 5%,#0000)}.site textarea.saisie{min-height:110px;resize:vertical}
 .site .infos{display:grid;gap:16px}.site .infos strong,.site .infos small{display:block}.site .infos small{color:var(--doux);font-size:1em;line-height:1.45}
 .site .pied{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:26px 40px}.site .pied ul{list-style:none;padding:8px 0 0;display:grid;gap:6px}.site .pied a{color:var(--ink);text-underline-offset:3px}.site .pied small{grid-column:1/-1;color:var(--doux);font-size:.95em}
+.site .tete+.barre{margin-top:20px}
+@media(max-width:1000px){.site .reg:not(.seul){grid-template-columns:minmax(0,1fr) auto}.site .reg:not(.seul)>:nth-child(2){grid-column:1/-1;order:3}}
 @media(max-width:700px){.site .corps{padding:12px 12px 20px;gap:16px}.site .page,.site main{gap:16px}.site .cadre{padding:24px 20px}.site .vue.accroche,.site .deux,.site .pied{grid-template-columns:minmax(0,1fr)}.site .vue.accroche{padding:6px 0}.site .barre .bouton{flex:1 1 100%}.site .titre b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}`;
 
 /* deux pièces faites main ont une forme qui ne tient pas sur un site : on les remet à plat */
@@ -34,7 +39,8 @@ function site(){const $=s=>[...document.querySelectorAll(s)],calme=matchMedia('(
  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'),b=e.target.closest('[data-vers] .bouton,[data-vers] .pl[data-p=bouton]');if(!a&&!b)return;e.preventDefault();const k=a?a.hash.slice(1):b.closest('[data-vers]').dataset.vers;if(k)va(document.getElementById(k)||$('main>section').pop())});
  const prix=e=>{const c=e.target.closest('.tarifs .choix,.tarifs [data-p=choix]');if(!c)return;const L=[...c.querySelectorAll('input')].length?[...c.querySelectorAll('input')]:[...c.querySelectorAll('button')],i=L.findIndex(x=>x.checked||x.getAttribute('aria-pressed')==='true');if(i>=0)for(const p of $('[data-prix]'))p.querySelector('.val').textContent=p.dataset.prix.split('|')[i]??p.dataset.prix.split('|')[0]};
  document.addEventListener('click',e=>setTimeout(()=>prix(e)));document.addEventListener('change',prix);
- let attend=0;const suit=()=>{attend=0;const V=$('.vue'),bas=innerHeight+scrollY>=document.documentElement.scrollHeight-4;let n=0;V.forEach((v,i)=>{if(!v.hidden&&v.getBoundingClientRect().top<innerHeight*.35)n=i});if(bas&&scrollY>0)n=V.length-1;
+ let voulu=-1;document.addEventListener('click',e=>{const b=e.target.closest('[data-vue]');if(b)voulu=+b.dataset.vue});for(const t of['wheel','touchmove','keydown','pointerdown'])addEventListener(t,()=>voulu=-1,{passive:true});
+ let attend=0;const suit=()=>{attend=0;const V=$('.vue'),bas=innerHeight+scrollY>=document.documentElement.scrollHeight-4;let n=0;V.forEach((v,i)=>{if(!v.hidden&&v.getBoundingClientRect().top<Math.min(140,innerHeight*.35))n=i});if(bas&&scrollY>0)n=V.length-1;if(voulu>=0)n=voulu;
   for(const b of $('[data-vue]'))if(+b.dataset.vue===n)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');const p=document.querySelector('.plus');if(document.querySelector('.liste [aria-current=page]'))p.setAttribute('aria-current','true');else p.removeAttribute('aria-current')};
  addEventListener('scroll',()=>{attend=attend||requestAnimationFrame(suit)},{passive:true});
  const montre=v=>{v.classList.remove('arrive');void v.offsetWidth;v.classList.add('arrive');setTimeout(()=>v.classList.remove('arrive'),1700)};
@@ -112,7 +118,7 @@ Règles :
 ${listePieces(c)}
 - Une partie = <section class="cadre" id="nom"><div class="vue">…</div></section>. Dispositions prêtes : accroche, deux (texte et image), tuiles, tuiles images, nombres, offres, avis, details, infos.
 - Un bloc de classe « pl » est une pièce complète : recopie tout son HTML, change seulement les mots, et donne un nouveau numéro à ses id, for et name à chaque copie.${TOUT.some(([t])=>genre(c[t])==='b')?"\n- Garde les commentaires qui citent l'auteur et la licence des pièces libres.":''}
-- Le menu a un <button data-vue="0, 1, 2…"> par partie, dans le même ordre que les .vue. La fonction adapte() range dans « Plus » ce qui n'a pas la place. Pour un lien vers une autre page, mets un <a href> et ajoute-le aux règles CSS de .menu button.
+- Le menu a un <button data-vue="0, 1, 2…"> par partie, dans le même ordre que les .vue. La fonction adapte() range dans « Plus » ce qui n'a pas la place. Pour un lien vers une autre page, mets un <a href> et ajoute-le aux règles CSS de .menu button. Pour un bouton qui ouvre une autre page, mets un <a class="bouton" href> hors de tout bloc data-vers.
 - Le .titre est le bandeau du site, avec son nom ou son logo. Il n'a pas de boutons de fenêtre.
 - Les blocs .image et .tuile span sont des places vides : mets-y de vraies photos (<img> avec object-fit:cover, width, height et un texte alt).
 - Les couleurs en light-dark() s'adaptent au fond et au cadre : garde les classes clair ou sombre de .app et le color-scheme du cadre.
@@ -141,7 +147,7 @@ Rules:
 ${listePieces(c)}
 - One section = <section class="cadre" id="name"><div class="vue">…</div></section>. Ready-made layouts: accroche (hero), deux (text and image), tuiles (tiles), tuiles images (picture tiles), nombres (big numbers), offres (plans), avis (reviews), details (questions), infos (contact details).
 - A block with the class "pl" is a complete piece: copy all of its HTML, change only the words, and give its id, for and name attributes a new number in each copy.${TOUT.some(([t])=>genre(c[t])==='b')?"\n- Keep the comments that credit the author and the licence of the free pieces.":''}
-- The menu has one <button data-vue="0, 1, 2…"> per section, in the same order as the .vue blocks. The adapte() function moves whatever does not fit into "More". For a link to another page, use an <a href> and add it to the CSS rules of .menu button.
+- The menu has one <button data-vue="0, 1, 2…"> per section, in the same order as the .vue blocks. The adapte() function moves whatever does not fit into "More". For a link to another page, use an <a href> and add it to the CSS rules of .menu button. For a button that opens another page, use an <a class="bouton" href> outside any data-vers block.
 - .titre is the site's banner, with its name or logo. It has no window buttons.
 - The .image and .tuile span blocks are empty places: put real photos there (<img> with object-fit:cover, width, height and an alt text).
 - Colours in light-dark() follow the background and the panel: keep the class clair (light) or sombre (dark) on .app, and the panel's color-scheme.
