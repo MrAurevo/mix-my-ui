@@ -1,0 +1,20 @@
+UI Shaker
+Copyright (C) 2026-2027 Mr-Aurevo
+
+UI Shaker is free software: you can redistribute it and/or modify it under the
+terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version. It is distributed without any warranty. See LICENSE.
+
+Additional permission under GNU GPL version 3 section 7
+
+The code that UI Shaker gives you (the prompt, the HTML, the CSS and the
+scripts of a mix or of a single piece that you copy or save from it) is not
+covered by the GPL as far as the author's own work is concerned. You may use,
+change, sell and redistribute it in any project, open or closed, without
+credit. This permission does not extend to UI Shaker itself, nor to a tool
+built from its source code.
+
+Pieces that come from other projects keep their own licences, in UI Shaker and
+in the code you copy: see third-party-licenses.txt. Keep the comment that
+credits their authors.

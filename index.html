@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- rien ne peut partir vers un autre site : ni image, ni police, ni envoi de données -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src data: blob:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>UI Shaker</title>
+<meta name="description" content="Mix buttons, gauges, menus and backgrounds from about 150,000 styles, see the result live, then copy it into your AI. Free, no account.">
+<link rel="canonical" href="https://mraurevo.com/ui-shaker/">
+<meta property="og:title" content="UI Shaker">
+<meta property="og:description" content="Pick each piece of an interface, see it live, copy it into your AI. About 150,000 styles, free, no account.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mraurevo.com/ui-shaker/">
+<meta property="og:image" content="https://mraurevo.com/ui-shaker/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="UI Shaker: a list of styles on the left, the mixed interface on the right">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0a0c">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="polices/polices.css">
+<link rel="stylesheet" href="outil.css">
+</head><body>
+<div id="outil">
+<header id="haut"><div id="marque"><img src="icon.svg" alt="" width="34" height="34"><h1 id="nom">UI Shaker</h1></div><p>Choisis chaque pièce, regarde le résultat, copie-le dans ton IA.</p><div class="d"><div id="langue" class="seg" role="group" aria-label="Langue"><button data-l="fr" lang="fr" title="Français">FR</button><button data-l="en" lang="en" title="English">EN</button></div><button class="b" id="retour" aria-label="Annuler" disabled><span>Annuler</span><svg viewBox="0 0 24 24"><path d="M9 5 4 10l5 5M4 10h10a5.500 5.500 0 0 1 0 11h-3"/></svg></button><div id="autres"><button class="b" popovertarget="pmel">Mes mélanges</button><button class="b" id="lien">Copier le lien</button><button class="b" id="enreg">Enregistrer le HTML</button><button class="b" id="feuille" title="Un fichier .css avec les couleurs en tête">Enregistrer le CSS</button><a class="b" id="credits" href="credits.html">Crédits</a></div><button class="b" id="plein" aria-pressed="false" aria-label="Agrandir l’aperçu"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button class="b" id="copie">Copier pour l’IA</button><button class="b" id="ouvre" popovertarget="tiroir" aria-label="Plus de réglages">•••</button></div></header>
+<div id="tri"><div id="cats" role="group" aria-label="Catégorie de style"></div><div><button class="b" id="hasard" title="Tire des pièces qui vont ensemble. Celles au cadenas fermé ne bougent pas.">Au hasard</button><button class="b" id="bpal" popovertarget="ppal">Ma palette<i id="puces"></i></button></div>
+<label id="lapp"><span>Exemple</span><select id="app" aria-label="App d’exemple"></select></label><div id="nb" role="group" aria-label="Nombre d’écrans de l’app"><span>Mon app a</span><button class="b" id="moins" aria-label="Un écran de moins">−</button><output></output><button class="b" id="plus" aria-label="Un écran de plus">+</button></div></div>
+<nav id="sec" aria-label="Sections"></nav>
+<div id="choixp"><div id="quoi"><div id="dequoi"></div><div id="filtre"><div id="chl"><input id="cherche" type="search" placeholder="Chercher : néon, 3d, bois…" aria-label="Chercher un style"><button class="b" id="bfil" aria-expanded="false">Filtres</button></div><select id="teinte" aria-label="Couleur"></select><select id="source" aria-label="Origine"><option value="">Toutes origines</option><option value="mu">Créés ici</option><option value="b">Libres (GitHub…)</option></select><select id="forme" aria-label="Forme de la jauge" hidden><option value="">Toutes les formes</option><option value="barre">Barres</option><option value="anneau">Anneaux et disques</option><option value="compteur">Compteurs et aiguilles</option><option value="verticale">Verticales</option><option value="réservoir">Réservoirs</option><option value="points">Points et blocs</option></select></div><div id="compte"><span id="combien"></span><div><button class="b" id="favs" aria-pressed="false" title="Ne montrer que mes favoris">★ <span>0</span></button><button class="b" id="grand">Voir en grand</button></div></div></div><div id="vigs"><div id="pile"></div></div><div id="reg"><div id="coul"><label for="rc">Couleur</label><input id="rc" type="color" aria-label="Choisir une couleur"><div id="past" role="group" aria-label="Couleurs toutes prêtes"></div></div><label>Teinte<input id="rt" type="range" min="-180" max="180" step="5"><output></output></label><label>Arrondi<input id="ra" type="range" min="0" max="200" step="10"><output></output></label><div><button class="b" id="raz">Remettre</button><button class="b" id="breg" aria-expanded="false">Régler la pièce</button><button class="b" id="piece">Copier la pièce</button></div></div></div>
+<section id="cote"><div id="bar"><button class="b" id="lis" popovertarget="plis"><i></i><span>Lisibilité</span></button><div id="mode" class="seg" role="group" aria-label="Clair ou sombre"><button data-m="" title="Comme les pièces ont été dessinées">D’origine</button><button data-m="clair">Clair</button><button data-m="sombre">Sombre</button></div><label>Sons<select id="son"></select></label><button class="b" id="comp" aria-pressed="false">Comparer</button></div>
+<div id="bcomp" hidden><label><span>Comparer avec</span><select id="autre"></select></label><button class="b" id="echange" title="Le deuxième devient ton mélange, et l’inverse">Échanger</button></div>
+<main id="ap" aria-label="Aperçu global"><iframe id="f" title="Aperçu de l’app"></iframe><iframe id="g" title="Le mélange comparé" hidden></iframe><p id="tf" hidden>Ton mélange</p><p id="tg" hidden></p></main></section>
+</div><div id="pmel" class="pop" popover><h2>Mes mélanges</h2><form id="fmel"><input id="nmel" maxlength="60" placeholder="Nom, par exemple : boutique rétro" aria-label="Nom du mélange"><button class="b or">Enregistrer</button></form><div id="lmel"></div></div>
+<div id="ppal" class="pop" popover><h2>Ma palette</h2><p>Deux ou trois couleurs, et toutes les pièces les prennent.</p><div id="ipal"></div><p>Ou pars d’un ensemble :</p><div id="tpal"></div><button class="b" id="xpal">Enlever la palette</button></div>
+<div id="plis" class="pop" popover><h2>Lisibilité</h2><p id="dlis"></p><div id="llis"></div></div>
+<div id="tiroir" class="pop" popover><h2>Plus de réglages</h2></div>
+<div id="dit" role="status"></div>
+<script src="biblio/compte.js"></script><script src="commun/langue.js"></script><script src="commun/retouches.js"></script><script src="commun/fonds.js"></script><script src="commun/pieces.js"></script><script src="commun/couleur.js"></script><script src="commun/usine.js"></script><script src="commun/inters.js"></script><script src="commun/groupes.js"></script><script src="commun/notifs.js"></script><script src="commun/usine-plus.js"></script><script src="commun/usine-max.js"></script><script src="commun/usine-max2.js"></script><script src="commun/doublons.js"></script><script src="commun/usine-max3.js"></script><script src="commun/usine-max4.js"></script><script src="commun/plus.js"></script><script src="commun/assemble.js"></script><script src="commun/apps.js"></script>
+<script>(async()=>{
+const $=s=>document.querySelector(s),CLE='melangeur-ui';
+/* langue : ?lang=en dans l'adresse, sinon la dernière choisie, sinon celle du navigateur */
+const CLL='melangeur-langue';{const q=new URLSearchParams(location.search).get('lang');let g;try{g=localStorage[CLL]}catch{}LG=[q,g].find(x=>x==='fr'||x==='en')||(/^fr/i.test(navigator.language)?'fr':'en')}
+const OUTIL={"Choisis chaque pièce, regarde le résultat, copie-le dans ton IA.":"Pick each piece, see the result, copy it into your AI.","Annuler":"Undo","Mes mélanges":"My mixes","Copier le lien":"Copy link","Enregistrer le HTML":"Save the HTML","Enregistrer le CSS":"Save the CSS","Un fichier .css avec les couleurs en tête":"A .css file with the colours at the top","Copier pour l’IA":"Copy for the AI","Catégorie de style":"Style category","Tire des pièces qui vont ensemble. Celles au cadenas fermé ne bougent pas.":"Draws pieces that go together. The ones with a closed padlock stay put.","Ma palette":"My palette","Exemple":"Sample","App d’exemple":"Sample app","Nombre d’écrans de l’app":"Number of screens in the app","Mon app a":"My app has","Un écran de moins":"One screen fewer","Un écran de plus":"One screen more","Sections":"Sections","Chercher : néon, 3d, bois…":"Search: neon, 3d, wood…","Chercher un style":"Search for a style","Couleur":"Colour","Origine":"Source","Toutes origines":"All sources","Créés ici":"Made here","Libres (GitHub…)":"Free (GitHub…)","Forme de la jauge":"Gauge shape","Toutes les formes":"All shapes","Barres":"Bars","Anneaux et disques":"Rings and discs","Compteurs et aiguilles":"Meters and needles","Verticales":"Vertical","Réservoirs":"Tanks","Points et blocs":"Dots and blocks","Ne montrer que mes favoris":"Show only my favourites","Voir en grand":"Full view","Choisir une couleur":"Choose a colour","Couleurs toutes prêtes":"Ready-made colours","Teinte":"Hue","Arrondi":"Corners","Remettre":"Reset","Copier la pièce":"Copy the piece","Lisibilité":"Legibility","Clair ou sombre":"Light or dark","Comme les pièces ont été dessinées":"As the pieces were drawn","D’origine":"Original","Clair":"Light","Sombre":"Dark","Sons":"Sounds","Comparer":"Compare","Comparer avec":"Compare with","Le deuxième devient ton mélange, et l’inverse":"The second one becomes your mix, and the other way round","Échanger":"Swap","Aperçu global":"Full preview","Aperçu de l’app":"App preview","Le mélange comparé":"The compared mix","Ton mélange":"Your mix","Nom, par exemple : boutique rétro":"Name, for example: retro shop","Nom du mélange":"Mix name","Enregistrer":"Save","Deux ou trois couleurs, et toutes les pièces les prennent.":"Two or three colours, and every piece takes them.","Ou pars d’un ensemble :":"Or start from a set:","Enlever la palette":"Remove the palette","Langue":"Language","Crédits":"Credits","Plus de réglages":"More settings","Filtres":"Filters","Régler la pièce":"Adjust the piece","Agrandir l’aperçu":"Enlarge the preview"};
+/* les textes fixes de la page : on garde le français d'origine pour pouvoir revenir */
+const FIXES=[];{const w=document.createTreeWalker(document.body,5);for(let n;n=w.nextNode();){if(n.nodeType===3){const x=n.data.trim();if(x in OUTIL&&!n.parentElement.closest('script,style'))FIXES.push([n,null,x])}else for(const a of['title','aria-label','placeholder']){const x=n.getAttribute(a);if(x in OUTIL)FIXES.push([n,a,x])}}}
+const fixes=()=>{document.documentElement.lang=LG;document.title=$('#nom').textContent=NOM;for(const[n,a,x]of FIXES){const v=LG==='en'?OUTIL[x]:x;if(a)n.setAttribute(a,v);else n.data=n.data.replace(n.data.trim(),()=>v)}for(const b of $('#langue').children)b.setAttribute('aria-pressed',b.dataset.l===LG)};fixes();
+const LOC=()=>LG==='en'?'en-GB':'fr-BE',styles=n=>n.toLocaleString(LOC())+t2(n>1?' styles':' style',n===1?' style':' styles');
+const DEPART=Object.fromEntries(SECTIONS.map(([t])=>[t,'32']));
+Object.assign(DEPART,{bouton:'27',chiffre:'25'});
+let c={...DEPART},r={},sec='bouton',nb=5,cat='tous',pal=[],mode='',autre=null,verrou=new Set,passe=[],mot='',teinte='',source='',forme='',seuls=false;
+const RAYONS=[['tout','UI complète'],...TOUT],AVEC=new Set(['bouton','choix','slider','jauge','inter','fond',...AJOUTS.map(a=>a[0]).filter(t=>LIBRES[t])]);
+/* ---- les pièces libres sont rangées par type et chargées à la demande ---- */
+const enCours={};
+const charger=t=>!AVEC.has(t)||BIBLIO[t]?Promise.resolve():enCours[t]??=new Promise(ok=>{const s=document.createElement('script');s.src=`biblio/${t}.js`;s.onload=ok;s.onerror=()=>{BIBLIO[t]=new Map;ok()};document.head.append(s)});
+const existe=(t,n)=>{const g=genre(n);return g===''?AJOUTS.some(a=>a[0]===t):g==='m'?!!PIECES[t]?.[n]:g==='u'?!!USINE.DESSIN[t]&&num(n)>0&&num(n)<=USINE.max(t):!!lib(t,n)};
+const pieces=c=>Promise.all(TOUT.filter(([t])=>genre(c[t])==='b').map(([t])=>charger(t)));
+/* un mélange venu d'ailleurs (mémoire, lien) : on ne garde que ce qui est connu et bien écrit */
+const HEXA=/^#[0-9a-f]{6}$/i,net=q=>{const o={};if(q&&typeof q==='object'){if(Number.isFinite(q.t)&&q.t)o.t=Math.max(-180,Math.min(180,q.t));if(Number.isFinite(q.a)&&q.a!==1)o.a=Math.max(0,Math.min(2,q.a));if(HEXA.test(q.c))o.c=q.c}return o};
+async function valide(m){if(!m||typeof m!=='object'||!m.c||typeof m.c!=='object')return null;const q={},s={};for(const[t]of TOUT){const n=m.c[t];q[t]=typeof n==='string'||typeof n==='number'?String(n):''}await pieces(q);
+ for(const[t]of TOUT){if(!existe(t,q[t]))q[t]=DEPART[t]||'';if(!q[t])delete q[t];const k=net(m.r?.[t]);if(Object.keys(k).length)s[t]=k}
+ return{c:q,r:s,nb:m.nb>=2&&m.nb<=12?m.nb|0:5,pal:Array.isArray(m.pal)?m.pal.filter(x=>HEXA.test(x)).slice(0,3):[],app:Object.hasOwn(APPS,m.app)?m.app:'systeme',mode:m.mode==='clair'||m.mode==='sombre'?m.mode:'',son:Object.hasOwn(SONS,m.son)?m.son:''}}
+const pose1=e=>{({c,r,nb,pal,mode}=e);SON=e.son;appli(e.app)};
+try{const m=JSON.parse(localStorage[CLE]),e=await valide(m);if(e){pose1(e);if(RAYONS.some(x=>x[0]===m.sec))sec=m.sec;if(CATS.some(k=>k[0]===m.cat))cat=m.cat;verrou=new Set((m.verrou||[]).filter(t=>TOUT.some(q=>q[0]===t)))}}catch{}
+const etat=()=>({c,r,nb,pal,app:APP,mode,son:SON}),garde=()=>{try{localStorage[CLE]=JSON.stringify({...etat(),sec,cat,verrou:[...verrou]})}catch{}},photo=()=>JSON.stringify(etat()),R=()=>effets(r,pal,mode);
+/* favoris et mélanges restent dans ce navigateur */
+const lis=(k,d)=>{try{return JSON.parse(localStorage[k])||d}catch{return d}},FAV=lis('melangeur-favoris',{}),MEL=lis('melangeur-melanges',[]),range1=(k,v)=>{try{localStorage[k]=JSON.stringify(v)}catch{dit(t2('La mémoire du navigateur est pleine','The browser’s storage is full'))}},aime=(t,n)=>!!FAV[t]?.includes(n);
+/* le lien : tout le mélange, écrit dans l'adresse */
+const enLien=e=>btoa(unescape(encodeURIComponent(JSON.stringify({...e,c:Object.fromEntries(Object.entries(e.c).filter(x=>x[1]))})))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),deLien=x=>JSON.parse(decodeURIComponent(escape(atob(x.replace(/-/g,'+').replace(/_/g,'/')))));
+async function parLien(){const m=location.hash.match(/^#m=([\w-]+)$/);if(!m)return false;history.replaceState(null,'',location.pathname+location.search);try{const e=await valide(deLien(m[1]));if(!e)throw 0;passe.push(photo());pose1(e);return true}catch{setTimeout(()=>dit(t2('Ce lien est abîmé, ton mélange n’a pas bougé','This link is damaged, your mix has not changed')),300);return false}}
+const recu=await parLien();
+const dit=t=>{const d=$('#dit');d.textContent=t;d.classList.add('on');clearTimeout(dit.t);dit.t=setTimeout(()=>d.classList.remove('on'),2600)};
+
+/* ---- aperçu ---- */
+const PETIT=matchMedia('(max-width:820px),(max-height:520px)'),f=$('#f'),g=$('#g');let vu={},pret=false,RE=R();
+const TYPES=TOUT.map(s=>s[0]),cle=t=>t==='nb'?nb:(c[t]||'')+JSON.stringify(RE[t]||{});
+f.addEventListener('load',()=>{pret=true;vu=JSON.parse(f.dataset.vu);suit(f,()=>g);maj()});
+/* l’aperçu lit les polices de ce site ; le code copié garde, lui, le lien public */
+const dici=h=>h.replace(/(<link id="polices" rel="stylesheet" href=")[^"]*/,"$1polices/polices.css");
+const charge=()=>{RE=R();vu={};pret=false;f.dataset.vu=JSON.stringify(Object.fromEntries([...TYPES,'nb'].map(t=>[t,cle(t)])));f.srcdoc=dici(page(c,RE,nb));f.dataset.app=APP};
+function maj(){maj0();if(pret){const w=f.contentWindow,h=f.contentDocument.documentElement;if(SON&&!w.SONNE){w.SONNE=1;if(h.dataset.son==null)w.eval(`(${sons})()`)}h.dataset.son=SON}if(autre&&g.dataset.k!==APP+nb)charge2();verifie()}
+function maj0(){RE=R();if(f.dataset.app!==APP){taille();return charge()}if(!pret)return;const w=f.contentWindow,d=f.contentDocument,ch=TYPES.filter(t=>vu[t]!==cle(t)),n=vu.nb!==nb;if(!ch.length&&!n)return;
+ /* le HTML change quand une pièce libre arrive ou s'en va */
+ const extra=ch.filter(t=>AJOUTS.some(a=>a[0]===t)),refait=n||extra.length||ch.some(t=>/^(bouton|choix|slider|jauge|inter)$/.test(t)&&(genre(c[t])==='b'||vu[t][0]==='b'));
+ if(refait)avec(c,()=>{const ou=d.querySelector('[data-vue][aria-current] span')?.textContent,va=extra.some(t=>t!=='case'&&c[t])?TX('En plus'):extra.includes('case')&&c.case?TX('Nettoyage'):ou;
+  d.querySelector('.liste').innerHTML=H.plus().replace('class=','hidden class=');d.querySelector('.menu').innerHTML=H.menu(nb);d.querySelector('.cadre').innerHTML=CORPS(nb);
+  ALLER=va||TX('Accueil',APP)});
+ vu.nb=nb;
+ for(const t of ch){let s=d.getElementById('s-'+t);if(!s){s=d.createElement('style');s.id='s-'+t;d.head.append(s)}s.textContent=cssDe(t,c[t],RE[t]);vu[t]=cle(t)}
+ d.querySelector('.app').className='app '+tonDe(c,RE)+(APPS[APP].tel?' tel':'');d.querySelector('.corps').className='corps '+placeDe(c.menu);{const q=d.querySelector('.menu').dataset;q.place=placeDe(c.menu);if(APPS[APP].tel)q.nee=placeNee(c.menu)}if(refait||ch.includes('menu')||ch.includes('titre'))w.adapte();
+ if(refait){const va=ALLER;[...d.querySelectorAll('[data-vue]')].find(b=>b.querySelector('span').textContent===va)?.click()}
+ if(ch.includes('chiffre')){d.querySelector('#verrechiffre')?.closest('svg').remove();if(+c.chiffre===32)d.body.insertAdjacentHTML('afterbegin',FILTRE32)}
+ if(ch.includes('fond')){const v=d.querySelector('.fond'),p=v.getContext?.('webgl2');v.outerHTML=fondHTML(c.fond);p?.getExtension('WEBGL_lose_context')?.loseContext();if(anime(c.fond))w.eval(moteurFond(c.fond,RE.fond))}
+ if(!ch.includes('cadre')&&!refait)return;const k=d.querySelector('.cadre');k.style.backdropFilter='';d.querySelector('#lentille')?.remove();if(verre(c.cadre))w.eval(`(${lentille})(document.querySelector('.cadre'))`)}
+function taille(){const a=$('#ap');if(!a.clientWidth)return;const W=a.clientWidth,Ht=a.clientHeight,deux=!!autre,cote=W>Ht*(APPS[APP].tel?.7:1.1),e=12,T=26;
+ if(!deux)cadreA(f,0,0,W,Ht);else if(cote){const w=(W-e)/2;cadreA(f,0,T,w,Ht-T);cadreA(g,w+e,T,w,Ht-T)}else{const h=(Ht-e)/2;cadreA(f,0,T,W,h-T);cadreA(g,0,h+e+T,W,h-T)}
+ g.hidden=$('#tf').hidden=$('#tg').hidden=!deux;if(deux){$('#tf').style.cssText=`left:4px;top:3px;max-width:${cote?W/2-20:W-8}px`;$('#tg').style.cssText=cote?`left:${W/2+10}px;top:3px;max-width:${W/2-20}px`:`left:4px;top:${(Ht+e)/2+3}px;max-width:${W-8}px`;$('#tg').textContent=autre.nom}
+ if(pret&&verre(c.cadre)){clearTimeout(taille.t);taille.t=setTimeout(()=>f.contentWindow.eval(`(${lentille})(document.querySelector('.cadre'))`),150)}}
+function cadreA(f,x,y,W,Ht){const tel=APPS[APP].tel,L=tel?400:W<700&&PETIT.matches?520:Math.max(1200,Math.round(W/Ht*740)),k=tel?Math.min((Ht-24)/840,(W-24)/400):W/L;f.style.width=L+'px';f.style.height=tel?'840px':Math.min(1000,Math.ceil(Ht/k))+'px';f.style.transform=tel?`translate(${x+(W-400*k)/2}px,${y+(Ht-840*k)/2}px) scale(${k})`:`translate(${x}px,${y}px) scale(${k})`;f.style.borderRadius=tel?'38px':'';f.style.boxShadow=tel?'0 0 0 9px #2a2d35,0 0 0 11px #4a4e59':''}
+new ResizeObserver(taille).observe($('#ap'));
+
+/* ---- la liste d'un rayon : faits main, sortis de la fabrique, bibliothèque libre, mélangés ---- */
+/* les mots anglais d'un style : catégories, couleur, famille, forme */
+const CATEN=Object.fromEntries(CATS.map(k=>[k[0],DICO.r.get(k[1])])),memoEN=new Map,enPlusEN=x=>{const k=x.cats+'|'+x.teinte+'|'+(x.forme||'')+'|'+(x.p||x.src?'':x.id);let v=memoEN.get(k);if(v==null)memoEN.set(k,v=[...x.cats.map(y=>CATEN[y]),DICO.r.get(x.teinte),DICO.r.get(x.forme),x.src?'':DICO.r.get(USINE.style(num(x.id)).fam)].filter(Boolean).join(' '));return v};
+let LISTES={};const plat=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function toute(t){if(LISTES[t])return LISTES[t];
+ const m=t==='tout'||PIECES[t]?NUM.map(n=>({id:n,nom:TRX(NOMS[n]),cats:CATS.filter(k=>k[2]?.includes(n)).map(k=>k[0]),teinte:'',cles:plat(NOMS[n]+' '+DICO.r.get(NOMS[n])+' '+n)})):[];
+ const u=(t==='tout'?Array.from({length:USINE.COMBIEN},(_,i)=>{const S=USINE.style(i+1);return{id:'u'+(i+1),nom:TRX(USINE.nom(i+1)),cats:S.cats,teinte:S.teinte,mots:`${S.fam} ${S.teinte} ${S.police} ${i+1}`}}):USINE.DESSIN[t]?USINE.liste(t).map(x=>({...x,nom:TRX(x.nom)})):[]).map(x=>({...x,cles:plat(x.mots+' '+x.cats.join(' ')+' '+enPlusEN(x)+(LG==='en'?' '+x.nom:''))}));
+ const b=[...BIBLIO[t]?.values()||[]].map(p=>({id:p.id,nom:p.nom,cats:p.cats,teinte:p.teinte,cles:plat(p.cles+' '+p.cats.join(' ')+' '+enPlusEN(p)),p}));
+ const L=[],N=u.length+b.length;for(let i=0,j=0;i+j<N;)(j>=b.length||(i<u.length&&i*b.length<=j*u.length))?L.push(u[i++]):L.push(b[j++]);
+ /* jauges : les barres faites main se glissent parmi les autres formes, sinon on ne voit qu'elles en haut */
+ if(t==='jauge'){m.forEach((x,i)=>L.splice(i*5+2,0,x));m.length=0}
+ return LISTES[t]=[...(AJOUTS.some(a=>a[0]===t)?[{id:'',nom:t==='case'?t2('Comme l’interrupteur','Like the switch'):t2('Aucun','None'),cats:[],teinte:'',cles:'',toujours:1}]:[]),...m,...L]}
+/* rayons qu'on peut trier par forme : les jauges ont leur liste dans la page, les autres la tirent de leurs styles */
+const FORMES_DE={...Object.fromEntries(TOUT.map(([t])=>[t,1])),jauge:1},JAUGES=[['','Toutes les formes'],...[...$('#forme').options].slice(1).map(o=>[o.value,FIXES.find(x=>x[0]===o.firstChild)[2]])];
+function menuForme(){const s=$('#forme');s.hidden=!FORMES_DE[sec];if(s.hidden||s.dataset.de===sec)return;s.dataset.de=sec;forme='';s.setAttribute('aria-label',t2('Forme','Shape'));
+ s.innerHTML=sec==='jauge'?JAUGES.map(([v,n])=>`<option value="${v}">${t2(n,OUTIL[n])}</option>`).join(''):`<option value="">${sec==='formulaire'?t2('Tous les formulaires','All forms'):t2('Toutes les formes','All shapes')}</option>`+[...new Set(USINE.liste(sec).map(x=>x.forme))].map(f=>[f,TRX(f)]).sort((a,b)=>a[1].localeCompare(b[1],LG)).map(([f,n])=>`<option value="${ech(f)}">${ech(n[0].toUpperCase()+n.slice(1))}</option>`).join('')}
+const garder=(t,k=cat)=>{const q=plat(mot).split(/\s+/).filter(Boolean);return toute(t).filter(x=>x.toujours&&!seuls||(!seuls||aime(t,x.id))&&((k==='tous'||x.cats.includes(k))&&(!teinte||x.teinte===teinte)&&(!source||source.includes(genre(x.id)))&&(!forme||!FORMES_DE[t]||(x.forme||(t==='jauge'?'barre':''))===forme)&&q.every(m=>x.cles.includes(m)||Object.hasOwn(MOTS_EN,m)&&x.cles.includes(MOTS_EN[m]))))};
+
+/* ---- vignettes : les vraies pièces, chacune isolée ; seules celles qu'on voit existent ---- */
+const CLAIR={25:'#fffdf6',26:'#20223b',27:'#fff',28:'#fbf5e6',29:'#ffd45c',30:'#d6ff3d',31:'linear-gradient(140deg,#12303a,#0a161b)',32:'linear-gradient(140deg,#eef6f7,#d5e6ea)',33:'linear-gradient(140deg,#1b1a2e,#0c0d14)',34:'linear-gradient(160deg,#2c5563,#12303b)',35:'#04050a'},TONC={...TON,28:'clair'};
+const BASE=new CSSStyleSheet;BASE.replaceSync('@layer base{'+STRUCTURE.split('\n').filter(l=>!/^(html|:focus)/.test(l)).join('\n')+`
+.in{position:absolute;left:0;top:0;width:max-content;transform-origin:0 0;color:light-dark(#14161c,#fff);--ink:light-dark(#14161c,#fff);--doux:light-dark(#3a3f4b,#d3d9e2);font-size:16px}.in.clair{color-scheme:light}.in.sombre{color-scheme:dark}
+.lib{width:max-content}.lib .pl[data-p=slider],.lib .pl[data-p=jauge]{width:280px!important}.lib .pl{max-width:none}.lib .fond.pl{position:relative;width:600px;height:400px}}`);
+const PROPS=new Set,feuille=document.createElement('style');document.head.append(feuille);
+const proprietes=css=>{for(const m of css.match(/@property[^{]+{[^}]*}/g)||[])if(!PROPS.has(m)){PROPS.add(m);feuille.append(m)}};
+document.body.insertAdjacentHTML('afterbegin',FILTRE32);
+const large=(w,h)=>`<div style="width:${w}px">${h}</div>`;
+const VIG={fond:()=>'<div style="width:620px;height:300px"></div>',
+ cadre:()=>'<div style="padding:44px 30px 30px;width:500px;font:500 21px/1.35 Outfit,sans-serif"><main class="cadre"><b style="font-size:27px">'+t2('Un cadre</b><br>Le contenu de l’app<br>se pose dedans.','A panel</b><br>The app’s content<br>goes inside.')+'</main></div>',
+ titre:()=>large(520,`<header class="titre"><b>${TX(APPS[APP].titre,APP)}</b>${H.fen}</header><div style="height:16px"></div>`),
+ menu:n=>placeNee(n)==='gauche'?`<div style="padding:18px 26px 26px;height:${n==='26'?340:460}px;min-width:300px;display:grid;justify-content:start;align-content:stretch"><nav class="menu" data-place="gauche">${H.menu()}</nav></div>`:`<div style="padding:18px 26px 26px;width:${n==='30'?940:n==='27'?760:genre(n)==='u'?470:690}px;display:grid"><nav class="menu" data-place="${placeNee(n)}">${genre(n)==='u'?H.menu(3):H.menu()}</nav></div>`,
+ texte:()=>large(400,`<div class="txt" style="padding:10px 20px;container-type:inline-size"><h2 class="ttl">${TX('Disques')}</h2><p style="padding-top:8px">${TX('Trois disques branchés')}, <b>${TX('87 %')}</b></p></div>`),
+ chiffre:n=>`<div style="padding:12px 20px;width:${n==='30'?500:400}px;display:grid;justify-items:${n==="30"?"start":"center"}">${H.chiffre('7,9','Go')}</div>`,
+ bouton:()=>`<div style="padding:16px 24px 20px;width:320px;display:grid">${H.bouton('Nettoyer')}</div>`,choix:()=>`<div style="padding:12px;width:400px">${H.choix(['Calme','Normal','À fond'],1)}</div>`,
+ slider:()=>`<div style="padding:8px 14px;width:300px">${H.slider('',55)}</div>`,jauge:n=>genre(n)==='u'&&USINE.haute(num(n))?`<div style="padding:4px 10px;display:flex">${H.jauge(68,0)}</div>`:`<div style="padding:12px 14px;width:300px;display:grid;gap:14px">${H.jauge(80,0)}${H.jauge(45,2)}</div>`,
+ inter:()=>`<div style="padding:14px 20px;display:flex;gap:36px;align-items:center">${H.inter('',1)}${H.inter('',0)}</div>`,barre:n=>`<div style="padding:16px 20px">${pose('barre',n)}</div>`,champ:n=>`<div style="padding:16px 20px">${pose('champ',n)}</div>`,
+ case:n=>`<div style="padding:14px 16px;display:flex;gap:20px">${pose('case',n,{on:1})}${pose('case',n)}</div>`,formulaire:n=>`<div style="padding:20px">${pose('formulaire',n)}</div>`,infobulle:n=>`<style>.bul{opacity:1!important;visibility:visible!important;transform:none!important;clip-path:none!important}</style><div style="padding:12px">${pose('infobulle',n)}</div>`,
+ notification:n=>`<div style="padding:18px 20px">${pose('notification',n)}</div>`,chargement:n=>`<div style="padding:14px 18px">${pose('chargement',n)}</div>`,carte:n=>`<div style="padding:26px">${pose('carte',n)}</div>`,
+ ...Object.fromEntries(['tableau','deroule','calendrier','dialogue','graphique','avatar','pagination','lecteur'].map(t=>[t,n=>`<div style="padding:22px">${pose(t,n)}</div>`])),
+ tout:n=>`<div class="app ${tonFond(n)}" style="width:1120px;height:700px;background:none"><header class="titre"><b>${TX(APPS[APP].titre,APP)}</b>${H.fen}</header><div class="corps ${placeNee(n)}"><nav class="menu" data-place="${placeNee(n)}">${H.menu(5)}</nav><main class="cadre txt">${APPS[APP].vues[0]()}</main></div></div>`};
+/* hauteur de la vignette, largeur minimale d'une colonne */
+const TAILLE={tout:[176,270],fond:[112,150],cadre:[128,190],titre:[52,290],menu:[158,190],texte:[88,190],chiffre:[84,150],bouton:[74,145],choix:[56,200],slider:[58,145],jauge:[96,145],inter:[66,145],case:[76,100],chargement:[104,100],champ:[84,150],barre:[96,190],notification:[104,190],infobulle:[88,145],carte:[176,145],formulaire:[210,145],tableau:[150,290],deroule:[190,145],calendrier:[190,145],dialogue:[170,190],graphique:[150,190],avatar:[96,145],pagination:[70,190],lecteur:[120,190]};
+let L=[],G={},mis=new Map;
+const POSE=new Set(['fond','cadre','titre','menu','tout']);
+const etoile=n=>{const o=aime(sec,n);return`<button class="et" aria-pressed="${o}" aria-label="${t2('Favori','Favourite')}" title="${o?t2('Enlever des favoris','Remove from favourites'):t2('Mettre en favori','Add to favourites')}">${o?'★':'☆'}</button>`};
+function vignette(x){const n=x.id,v=document.createElement('div');v.className='vig';v.dataset.n=n;const nom=genre(n)==='m'?`${n}. ${x.nom}`:x.nom;v.innerHTML=`<button aria-label="${ech(nom)}"></button><div class="boite" inert></div><p title="${ech(nom)}">${ech(nom)}</p>${n?etoile(n):''}`;const b=v.children[1],E=RE[sec]?.c||RE[sec]?.p?{c:RE[sec].c,p:RE[sec].p}:{};
+ if(!n){b.classList.add('rien');b.textContent='—';return v}
+ const s=b.attachShadow({mode:'open'});s.adoptedStyleSheets=[BASE];
+ if(x.p){const p=x.p,ton=p.f||p.ton||'clair';b.style.background=ton==='sombre'?'#14161c':'#fff';proprietes(p.c);
+  s.innerHTML=`<style>${peinte(sec,n,couls(E))}</style><div class="in lib ${ton}">${sec==='fond'?fondHTML(n):pose(sec,n,{mot:TX('Nettoyer'),l:['Calme','Normal','À fond'].map(x=>TX(x)),on:1,v:60})}</div>`;return v}
+ const tous=sec==='tout'?SECTIONS.map(q=>q[0]):POSE.has(sec)&&sec!=='fond'?['fond',sec]:[sec],css=tous.map(t=>cssDe(t,n,sec==='tout'?RE[t].p?{p:RE[t].p}:{}:t===sec?E:{})).join(''),ton=POSE.has(sec)?tonFond(n,sec==='tout'?{p:RE.fond.p}:sec==='fond'?E:{}):genre(n)==='m'?TONC[n]:tonFond(n);proprietes(css);
+ if(!POSE.has(sec))b.style.background=CLAIR[n]||(ton==='sombre'?'#1a1c22':'#f4f5f7');
+ const fond=POSE.has(sec)?'<div class="fond" style="z-index:0"></div>':'';
+ s.innerHTML=`<style>${css}${anime(n)&&genre(n)==='m'&&/^(tout|cadre|titre|menu|fond)$/.test(sec)?`.fond{background:url(apercus/fond-${n}.webp) 50%/cover}`:''}</style>${n==='32'?FILTRE32:''}${fond}<div class="in ${ton}">${avec(Object.fromEntries(tous.map(t=>[t,n])),()=>VIG[sec](n))}</div>`;return v}
+function cale(v){const b=v.children[1],i=b.shadowRoot?.querySelector('.in');if(!i)return;const W=b.clientWidth,Ht=b.clientHeight,p=i.classList.contains('lib')&&lib(sec,v.dataset.n);
+ if(p){const k=sec==='fond'?Math.max(W/600,Ht/400):Math.min(sec==='chargement'||sec==='case'?1.2:1,(W-14)/p.w,(Ht-12)/p.H);i.style.transform=`translate(${W/2-(p.x+p.w/2)*k}px,${Ht/2-(p.y+p.H/2)*k}px) scale(${k})`;return}
+ const w=i.offsetWidth,h=i.offsetHeight,k=sec==='tout'?Math.max(W/w,Ht/h):sec==='titre'?W/w:Math.min(1,W/w,Ht/h);i.style.transform=`translate(${(W-w*k)/2}px,${sec==='titre'||sec==='tout'?0:(Ht-h*k)/2}px) scale(${k})`}
+function dessine(){const v=$('#vigs'),a=Math.max(0,Math.floor((v.scrollTop-200)/G.h)*G.col),z=Math.min(L.length,Math.ceil((v.scrollTop+v.clientHeight+300)/G.h)*G.col),neuf=[];
+ for(const[i,e]of mis)if(i<a||i>=z){e.remove();mis.delete(i)}
+ for(let i=a;i<z;i++)if(!mis.has(i)){const e=vignette(L[i]);e.style.cssText=`left:${10+(i%G.col)*(G.w+10)}px;top:${10+Math.floor(i/G.col)*G.h}px;width:${G.w}px`;e.style.setProperty('--h',TAILLE[sec][0]*G.z+'px');mis.set(i,e);neuf.push(e)}
+ $('#pile').append(...neuf);neuf.forEach(cale);marque()}
+let numero=0;
+async function vignettes(ou){const moi=++numero;if(!BIBLIO[sec]&&AVEC.has(sec))$('#combien').textContent=t2('Chargement…','Loading…');await charger(sec);if(moi!==numero)return;
+ const v=$('#vigs');L=garder(sec);const W=v.clientWidth-20,min=TAILLE[sec][1]*($('#outil').classList.contains('grand')?1.35:1),col=Math.max(1,Math.floor((W+10)/(min+10)));G={col,w:(W-10*(col-1))/col};G.z=Math.max(1,Math.min(1.5,G.w/TAILLE[sec][1]*.92));G.h=TAILLE[sec][0]*G.z+41;
+ mis.clear();$('#pile').innerHTML=L.length?'':`<p id="vide">${t2('Rien ne correspond. Enlève un filtre ou change de catégorie.','Nothing matches. Remove a filter or change category.')}</p>`;$('#pile').style.height=L.length?Math.ceil(L.length/G.col)*G.h+10+'px':'';
+ const k=L.filter(x=>x.id).length;$('#combien').textContent=styles(k);$('#compte').title='';
+ if(ou==='garde')v.scrollTop=Math.min(v.scrollTop,v.scrollHeight);else voir();dessine()}
+const choisi=()=>sec==='tout'?(SECTIONS.every(([t])=>c[t]===c.fond)?c.fond:null):c[sec]||'';
+const marque=()=>{const n=choisi();for(const v of mis.values()){const on=v.dataset.n===n;v.classList.toggle('on',on);v.firstChild.setAttribute('aria-pressed',on)}};
+const voir=()=>{const i=L.findIndex(x=>x.id===choisi()),v=$('#vigs');if(i<0){v.scrollTop=0;return}const y=Math.floor(i/G.col)*G.h;if(y<v.scrollTop||y+G.h>v.scrollTop+v.clientHeight)v.scrollTop=Math.max(0,y-(v.clientHeight-G.h)/2)};
+$('#vigs').addEventListener('scroll',()=>{dessine.r??=requestAnimationFrame(()=>{dessine.r=null;dessine()})},{passive:true});
+
+/* ---- textes et boutons autour ---- */
+/* le total de chaque rayon : on montre celui de la dernière fois, puis on recompte par petits morceaux sans gêner la page */
+const CLT='melangeur-totaux',TOTAL={};try{Object.assign(TOTAL,JSON.parse(localStorage[CLT]))}catch{}
+const enTotal=t=>TOTAL[t]==null?'…':styles(TOTAL[t]);
+async function totaux(){for(const[t]of RAYONS){let n;
+  if(t==='tout')n=NUM.length+USINE.COMBIEN;
+  else if(LISTES[t])n=LISTES[t].filter(x=>x.id).length;
+  else{if(USINE.DESSIN[t])while(!USINE.avance(t,8))await new Promise(r=>setTimeout(r,8));
+   n=(PIECES[t]?NUM.length:0)+(USINE.DESSIN[t]?USINE.liste(t).length:0)+(BIBLIO[t]?.size??LIBRES[t]??0)}
+  TOTAL[t]=n;const e=$(`#sec [data-t=${t}] em`);if(e)e.textContent=enTotal(t)}
+ try{localStorage[CLT]=JSON.stringify(TOTAL)}catch{}}
+function sections(){$('#sec').innerHTML=RAYONS.map(([t,n])=>`<div><button data-t="${t}"${t===sec?' aria-current="true"':''}><strong>${TRX(n)}</strong><small>${t==='tout'?t2('Tout d’un coup','Everything at once'):t==='case'&&!c.case?t2('Comme l’interrupteur','Like the switch'):ech(nomDe(t,c[t]))}</small><em>${enTotal(t)}</em></button>${t==='tout'?'':`<button class="cad" data-v="${t}" aria-pressed="${verrou.has(t)}" aria-label="${t2('Garder : ','Keep: ')+TRX(n)}" title="${verrou.has(t)?t2('Gardé quand tu tires au hasard','Kept when you draw at random'):t2('Garder cette pièce quand tu tires au hasard','Keep this piece when you draw at random')}"><svg viewBox="0 0 24 24"><path d="M5 11h14v9H5zM8 11V7a4 4 0 0 1 ${verrou.has(t)?'8 0v4':'7.500-2'}"/></svg></button>`}</div>`).join('')}
+const PAST=['#e5383b','#ff7a1a','#ffc21a','#3fb950','#12b5a6','#2f7df6','#7a4dff','#ec4899','#8b5e3c','#1d1f24','#ffffff'];
+function reglages(){const q=r[sec]||{},n=c[sec];for(const[id,v,u]of [['#rt',q.t||0,'°'],['#ra',Math.round((q.a??1)*100),t2(' %','%')]]){$(id).value=v;$(id).nextElementSibling.textContent=v+u}$('#rt').disabled=!n;$('#ra').disabled=!n||!/border-radius:[^;}]*px/.test(cssDe(sec,n));$('#raz').disabled=!r[sec];{const v=sec==='tout'?null:couleurDe(sec,n,RE[sec]);$('#rc').value=v||'#888888';$('#rc').disabled=!n;$('#past').innerHTML=PAST.map(x=>`<button data-c="${x}" style="background:${x}" aria-label="${x}" aria-pressed="${q.c===x}"${n?'':' disabled'}></button>`).join('')}$('#piece').disabled=!n;$('#reg').hidden=sec==='tout'}
+const DITEN={tout:'One style everywhere. Then change the pieces you want.',fond:'What you see behind the whole app.',cadre:'The panel that holds the content.',titre:'The strip at the top, with the name and the window buttons.',menu:'To move from one screen to another.',texte:'The font of the titles and texts.',chiffre:'The important number of each screen.',bouton:'To start an action.',choix:'To pick one option out of several.',slider:'The handle you drag to adjust something.',jauge:'What shows a level: bar, ring, meter, tank…',inter:'To turn an option on or off.',case:'To tick the lines of a list.',chargement:'What spins while the app is working.',champ:'To write or search.',barre:'Several buttons arranged together.',notification:'The message that tells you something happened.',infobulle:'The small text that appears when you point at something.',carte:'A ready-made block of content.',formulaire:'Sign-in, sign-up, payment.',tableau:'Neatly arranged rows and columns.',deroule:'A list that opens to let you choose.',calendrier:'To pick a day or view a month.',dialogue:'The window that asks a question.',graphique:'Numbers as a picture.',avatar:'A person’s portrait, or a small label.',pagination:'To go from one page to the next.',lecteur:'To listen to a track, a podcast or a message.'};
+const DIT={tout:'Un style partout. Tu changes ensuite les pièces que tu veux.',fond:'Ce qu’on voit derrière toute l’app.',cadre:'Le panneau où se pose le contenu.',titre:'La bande du haut, avec le nom et les boutons de fenêtre.',menu:'Pour passer d’un écran à l’autre.',texte:'La police des titres et des textes.',chiffre:'Le chiffre important de chaque écran.',bouton:'Pour lancer une action.',choix:'Pour prendre une option parmi plusieurs.',slider:'Le curseur qu’on fait glisser pour régler.',jauge:'Ce qui montre un niveau : barre, anneau, compteur, réservoir…',inter:'Pour allumer ou éteindre une option.',case:'Pour cocher les lignes d’une liste.',chargement:'Ce qui tourne pendant que l’app travaille.',champ:'Pour écrire ou chercher.',barre:'Plusieurs boutons rangés ensemble.',notification:'Le message qui prévient de quelque chose.',infobulle:'Le petit texte qui sort quand on passe dessus.',carte:'Un bloc de contenu tout prêt.',formulaire:'Connexion, inscription, paiement.',tableau:'Des lignes et des colonnes bien rangées.',deroule:'Une liste qui s’ouvre pour choisir.',calendrier:'Pour choisir un jour ou voir un mois.',dialogue:'La fenêtre qui pose une question.',graphique:'Des chiffres en image.',avatar:'Le portrait d’une personne, ou une petite étiquette.',pagination:'Pour passer d’une page à l’autre.',lecteur:'Pour écouter un titre, un podcast ou un message.'};
+function quoi(){const n=c[sec],p=genre(n)==='b'&&lib(sec,n),plus=AJOUTS.some(a=>a[0]===sec)&&sec!=='case',alerte=p&&p.f&&sec!=='fond'?t2(` Se voit mieux sur un cadre ${p.f}.`,` Looks better on a ${p.f==='sombre'?'dark':'light'} panel.`):'';$('#dequoi').innerHTML=`<h2>${TRX(RAYONS.find(s=>s[0]===sec)[1])}</h2><p>${t2(DIT,DITEN)[sec]}${plus?t2(' Visible dans l’écran « En plus ».',' Shown on the “Extras” screen.'):''}</p>${n?`<p>${ech(nomDe(sec,n))}, ${ech(p?t2('licence '+p.lic,p.lic+' licence'):t2('créé ici','made here'))}.${alerte}</p>`:''}`}
+function tri(){$('#cats').innerHTML=CATS.map(([k,n])=>`<button data-k="${k}" aria-pressed="${k===cat}">${TRX(n)}</button>`).join('');$('#nb output').textContent=nb+t2(' écrans',' screens');$('#moins').disabled=nb<=2;$('#plus').disabled=nb>=12;$('#app').value=APP;$('#son').value=SON;for(const b of $('#mode').children)b.setAttribute('aria-pressed',b.dataset.m===mode);$('#hasard').textContent=t2('Au hasard','Random')+(cat==='tous'?'':t2(' en ',': ')+TRX(CATS.find(k=>k[0]===cat)[1]))}
+const couleurs=()=>{$('#teinte').innerHTML=`<option value="">${t2('Toutes couleurs','All colours')}</option>`+['rouge','orange','jaune','vert','turquoise','bleu','violet','rose','gris'].map(x=>{const n=TRX(x);return`<option value="${x}">${n[0].toUpperCase()+n.slice(1)}</option>`}).join('');$('#teinte').value=teinte};couleurs();
+const montre=()=>{RE=R();menuForme();tri();barres();quoi();sections();marque();reglages();garde();$('#retour').disabled=!passe.length};
+let ALLER=TX('Accueil');
+const change=fn=>{passe.push(photo());if(passe.length>50)passe.shift();fn();montre();maj()};
+
+$('#cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.k;montre();vignettes();$(`#cats [data-k=${cat}]`).focus()};
+$('#cherche').oninput=e=>{mot=e.target.value;clearTimeout(vignettes.t);vignettes.t=setTimeout(vignettes,140)};
+$('#teinte').onchange=e=>{teinte=e.target.value;vignettes()};$('#source').onchange=e=>{source=e.target.value;vignettes()};
+$('#forme').onchange=e=>{forme=e.target.value;vignettes()};
+$('#grand').onclick=()=>{const g=$('#outil').classList.toggle('grand');$('#grand').textContent=g?t2('Revenir à l’aperçu','Back to the preview'):t2('Voir en grand','Full view');vignettes()};
+$('#moins').onclick=()=>change(()=>{nb--});$('#plus').onclick=()=>change(()=>{nb++});
+/* au hasard, mais ensemble : on part d'une pièce gardée (ou du fond), puis on cherche des voisines d'ambiance, de couleur et de lettres */
+const FACE={rouge:'turquoise',orange:'bleu',jaune:'violet',vert:'rose',turquoise:'orange',bleu:'orange',violet:'jaune',rose:'turquoise',gris:'bleu'};
+const fiche=(t,n)=>toute(t).find(x=>x.id===n),lettres=x=>x?.id[0]==='u'?USINE.style(num(x.id)).gf:'';
+async function hasard(){const quoi=TOUT.filter(([t])=>!verrou.has(t)&&(PIECES[t]||c[t])).map(q=>q[0]);if(!quoi.length)return dit(t2('Toutes les pièces sont gardées, ouvre un cadenas','Every piece is locked, open a padlock'));
+ await Promise.all(TOUT.map(([t])=>c[t]||PIECES[t]?charger(t):0));const av=[mot,teinte,source,forme,seuls];mot=teinte=source=forme='';seuls=false;const au=l=>l[Math.random()*l.length|0];
+ const tenus=[...verrou].filter(t=>c[t]).map(t=>fiche(t,c[t])).filter(Boolean),guide=au(tenus.filter(x=>x.cats.length))||null,k=cat!=='tous'?cat:guide?au(guide.cats):au(CATS.filter(q=>q[0]!=='tous'))[0];
+ const base=guide||au(garder('fond',k).filter(x=>x.id[0]==='u'))||au(toute('fond')),cats=new Set([k,...base.cats]),coul=tenus.find(x=>x.teinte)?.teinte||base.teinte,face=Math.random()<.5?coul:FACE[coul],let1=tenus.map(lettres).find(Boolean)||lettres(base),n={};
+ for(const t of quoi){const l=garder(t,k).filter(x=>x.id),q=l.length>4?l:toute(t).filter(x=>x.id);if(t==='fond'&&!guide){n[t]=base.id;continue}
+  const veut=/^(bouton|jauge|slider|inter|choix|chargement|notification)$/.test(t)?face:coul;let top=null,note=-1;
+  for(let i=0;i<90;i++){const x=au(q),v=x.cats.filter(y=>cats.has(y)).length*1.2/Math.max(1,x.cats.length)+(pal.length?0:x.teinte===veut?2.2:x.teinte===coul?1.4:0)+(let1&&lettres(x)===let1?1.5:0)+Math.random();if(v>note){note=v;top=x}}n[t]=top.id}
+ [mot,teinte,source,forme,seuls]=av;change(()=>{for(const t of quoi){c[t]=n[t];delete r[t]}});voir();dessine()}
+$('#hasard').onclick=hasard;
+$('#retour').onclick=async()=>{const p=passe.pop();if(p){pose1(JSON.parse(p));await pieces(c);montre();maj();vignettes()}};
+$('#sec').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=b.dataset.v;if(q){verrou.has(q)?verrou.delete(q):verrou.add(q);sections();garde();$(`#sec [data-v=${q}]`).focus();return}const defile=$('#sec').scrollTop,cotes=$('#sec').scrollLeft;sec=b.dataset.t;montre();vignettes();$('#sec').scrollTop=defile;$('#sec').scrollLeft=cotes;$(`#sec [data-t=${sec}]`).focus({preventScroll:true})};
+$('#vigs').onclick=e=>{const v=e.target.closest('.vig');if(!v)return;const n=v.dataset.n,et=e.target.closest('.et');if(et){const l=FAV[sec]??=[],i=l.indexOf(n);i<0?l.push(n):l.splice(i,1);range1('melangeur-favoris',FAV);et.outerHTML=etoile(n);v.querySelector('.et').focus();barres();if(seuls)vignettes('garde');return}
+ if(n===choisi())return;/* la couleur donnée à une pièce reste quand on change de style */
+ if(sec==='tout')change(()=>{for(const[t]of SECTIONS){c[t]=n;delete r[t]}});else change(()=>{const k=r[sec]?.c;c[sec]=n;delete r[sec];if(k&&n)r[sec]={c:k}})};
+let avant;for(const id of['#rt','#ra']){const i=$(id);i.addEventListener('input',()=>{avant??=photo();{const k=r[sec]?.c;r[sec]={t:+$('#rt').value,a:$('#ra').value/100,...(k?{c:k}:{})}}reglages();if(sec!=='fond')maj()});i.addEventListener('change',()=>{if(avant)passe.push(avant);avant=null;montre();maj()})}
+$('#raz').onclick=()=>{const k=!!r[sec]?.c;change(()=>{delete r[sec]});if(k)vignettes('garde')};
+/* couleur de la pièce : visible tout de suite dans l'aperçu, puis dans la liste quand on a fini de choisir */
+const teint=x=>{r[sec]={...r[sec],c:x}};
+$('#rc').addEventListener('input',e=>{avant??=photo();teint(e.target.value);RE=R();$('#raz').disabled=false;if(!anime(c[sec])||sec!=='fond'){cancelAnimationFrame(teint.r);teint.r=requestAnimationFrame(maj)}});
+$('#rc').addEventListener('change',()=>{if(avant)passe.push(avant);avant=null;montre();maj();vignettes('garde')});
+$('#past').onclick=e=>{const x=e.target.dataset.c;if(x){change(()=>teint(x));vignettes('garde');$(`#past [data-c="${x}"]`).focus()}};
+/* palette */
+const ROLES=()=>t2([['Derrière','fond, cadre, titre'],['Ce qu’on touche','boutons, menu, listes'],['Détails','jauges, chiffres, curseurs']],[['Behind','background, panel, title bar'],['What you touch','buttons, menu, lists'],['Details','gauges, numbers, sliders']]),IDEES=[['#0f2d3a','#ff7a45','#ffd166'],['#f4ead7','#c8553d','#2f6f62'],['#1b1035','#ff3fa4','#29e0ff'],['#e8f1f8','#1f6feb','#0fb5a6'],['#14161c','#d6ff3d','#8b8f9c'],['#fff1f3','#e8476a','#7a4dff'],['#223322','#e0b04a','#8fbf6a'],['#101a3a','#5b8cff','#ffb020'],['#fff8dc','#e63946','#1d3557'],['#2b1d16','#d98f4e','#f3e2c7']];
+function barres(){$('#puces').innerHTML=pal.map(x=>`<b style="background:${x}"></b>`).join('');$('#favs span').textContent=FAV[sec]?.length||0;$('#favs').setAttribute('aria-pressed',seuls);
+ $('#xpal').disabled=!pal.length;if(!$('#ipal').contains(document.activeElement)||$('#ipal').children.length!==3||document.activeElement.tagName==='BUTTON')$('#ipal').innerHTML=ROLES().map(([n,d],i)=>i>pal.length?'<div hidden></div>':`<div><input type="color" data-i="${i}" value="${pal[i]||IDEES[0][i]}" aria-label="${n}"><span>${n}<small>${d}</small></span>${i===pal.length?`<button class="b" data-a="${i}">${t2('Ajouter','Add')}</button>`:i===pal.length-1&&i?`<button class="b" data-x="${i}">${t2('Enlever','Remove')}</button>`:''}</div>`).join('')}
+const palette=l=>{change(()=>{pal=l});vignettes('garde')};
+$('#ipal').addEventListener('input',e=>{const i=+e.target.dataset.i;avant??=photo();pal[i]=e.target.value;pal=pal.filter(Boolean);cancelAnimationFrame(teint.r);teint.r=requestAnimationFrame(maj)});
+$('#ipal').addEventListener('change',e=>{e.target.blur();if(avant)passe.push(avant);avant=null;montre();maj();vignettes('garde')});
+$('#ipal').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a)palette([...pal,$(`#ipal [data-i="${b.dataset.a}"]`).value]);else palette(pal.slice(0,-1))};
+const ensembles=()=>$('#tpal').innerHTML=IDEES.map((p,i)=>`<button data-i="${i}" aria-label="${t2('Ensemble','Set')} ${i+1}" style="background:linear-gradient(90deg,${p[0]} 34%,${p[1]} 0 67%,${p[2]} 0)"></button>`).join('');ensembles();$('#tpal').onclick=e=>{const i=e.target.dataset.i;if(i)palette([...IDEES[i]])};$('#xpal').onclick=()=>palette([]);
+/* mélanges enregistrés */
+function melanges(){$('#lmel').innerHTML=MEL.length?MEL.map((m,i)=>`<div><button class="b o" data-o="${i}">${ech(m.nom)}<small>${ech(TX(APPS[m.e.app]?.nom||''))}, ${t2('le ','')}${new Date(m.d).toLocaleDateString(LOC())}</small></button><button class="b" data-x="${i}">${t2('Supprimer','Delete')}</button></div>`).join(''):`<p>${t2('Rien pour l’instant. Donne un nom à ce que tu vois, et tu le retrouveras ici.','Nothing yet. Give a name to what you see, and you will find it here.')}</p>`}
+$('#fmel').onsubmit=e=>{e.preventDefault();const nom=$('#nmel').value.trim();if(!nom){$('#nmel').focus();return dit(t2('Donne-lui un nom','Give it a name'))}const i=MEL.findIndex(m=>m.nom===nom),q={nom,d:Date.now(),e:JSON.parse(photo())};if(i<0)MEL.unshift(q);else MEL[i]=q;range1('melangeur-melanges',MEL);$('#nmel').value='';melanges();dit(i<0?t2('Mélange enregistré','Mix saved'):t2('Mélange remplacé','Mix replaced'))};
+$('#lmel').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x){if(!b.dataset.sur){const a=b.textContent;b.dataset.sur=1;b.textContent=t2('Sûr ?','Sure?');setTimeout(()=>{b.textContent=a;delete b.dataset.sur},3000);return}MEL.splice(+b.dataset.x,1);range1('melangeur-melanges',MEL);return melanges()}
+ const m=MEL[b.dataset.o],q=await valide(m.e);if(!q)return dit(t2('Ce mélange ne s’ouvre plus','This mix no longer opens'));change(()=>pose1(q));vignettes();$('#pmel').hidePopover();dit(m.nom+t2(' est ouvert',' is open'))};melanges();
+for(const[p,b]of[['#plis','#lis'],['#pmel','[popovertarget=pmel]'],['#ppal','#bpal']])$(p).addEventListener('beforetoggle',()=>{const q=$(b).getBoundingClientRect();$(p).style.left=Math.max(8,Math.min(q.left,innerWidth-396))+'px';$(p).style.top=q.bottom+8+'px'});
+$('#favs').onclick=()=>{seuls=!seuls;barres();vignettes()};
+const appsListe=()=>{$('#app').innerHTML=Object.entries(APPS).map(([k,a])=>`<option value="${k}">${TX(a.nom)}</option>`).join('');$('#app').value=APP};appsListe();$('#app').onchange=e=>{change(()=>appli(e.target.value));if(sec==='tout'||sec==='titre')vignettes('garde')};
+$('#lien').onclick=()=>copie(location.href.split('#')[0]+'#m='+enLien(etat()),location.protocol==='file:'||/^(localhost|127\.)/.test(location.hostname)?t2('Lien copié : il s’ouvre sur ce PC','Link copied: it opens on this PC'):t2('Lien copié','Link copied'));
+addEventListener('hashchange',async()=>{if(await parLien()){await pieces(c);montre();maj();vignettes();dit(t2('Mélange du lien ouvert','Mix from the link opened'))}});
+async function copie(t,mot){try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();if(!ok)return dit(t2('La copie est bloquée, utilise Enregistrer le HTML','Copying is blocked, use Save the HTML'))}dit(mot)}
+$('#copie').onclick=()=>copie(consigne(c,page(c,R(),nb)),t2('Copié : colle-le dans ton IA','Copied: paste it into your AI'));
+$('#piece').onclick=()=>copie(consignePiece(sec,c[sec],R()[sec],nb),t2('Pièce copiée : colle-la dans ton IA','Piece copied: paste it into your AI'));
+const telecharge=(t,type,nom)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type}));a.download=nom;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);dit(nom+t2(' enregistré',' saved'))};
+$('#enreg').onclick=()=>telecharge(page(c,R(),nb),'text/html',t2('mon-ui.html','my-ui.html'));
+/* ---- comparer : le deuxième mélange est figé, dans la même app et le même nombre d'écrans ---- */
+/* un clic sur le menu de l'un ouvre le même écran dans l'autre */
+function suit(de,vers){de.contentDocument.addEventListener('click',e=>{const b=e.isTrusted&&autre&&e.target.closest('[data-vue]');if(b)ouvre(vers(),b.textContent.trim())})}
+function ouvre(q,nom){if(nom)[...q.contentDocument?.querySelectorAll('[data-vue]')||[]].find(b=>b.textContent.trim()===nom)?.click()}
+const ecran=()=>f.contentDocument?.querySelector('[data-vue][aria-current]')?.textContent.trim();
+g.addEventListener('load',()=>{if(!autre)return;suit(g,()=>f);ouvre(g,ecran())});
+async function charge2(){g.dataset.k=APP+nb;const e=autre.e;await pieces(e.c);if(autre?.e!==e)return;const s=SON;SON=e.son;try{g.srcdoc=dici(page(e.c,effets(e.r,e.pal,e.mode),nb))}finally{SON=s}}
+const heure=()=>new Date().toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit'});
+function choixAutre(v){$('#autre').innerHTML=(autre?.libre?`<option value="libre">${ech(autre.nom)}</option>`:'')+`<option value="copie">${t2('Une copie de maintenant','A copy of now')}</option><option value="depart">${t2('Le modèle de départ','The starting model')}</option>`+(MEL.length?`<optgroup label="${t2('Mes mélanges','My mixes')}">${MEL.map((m,i)=>`<option value="${i}">${ech(m.nom)}</option>`).join('')}</optgroup>`:'');$('#autre').value=v}
+async function compare(v){const e=await valide(v==='copie'?JSON.parse(photo()):v==='depart'?{c:DEPART}:MEL[v]?.e);if(!e)return dit(t2('Ce mélange ne s’ouvre plus','This mix no longer opens'));autre=v==='copie'?{nom:t2('Copie de ','Copy from ')+heure(),e,libre:1}:{nom:v==='depart'?t2('Le modèle de départ','The starting model'):MEL[v].nom,e};choixAutre(autre.libre?'libre':v);$('#bcomp').hidden=false;$('#comp').setAttribute('aria-pressed',true);$('#comp').textContent=t2('Arrêter de comparer','Stop comparing');taille();charge2()}
+$('#comp').onclick=()=>{if(!autre){compare('copie');return dit(t2('Change ton mélange : la copie ne bouge pas','Change your mix: the copy stays as it is'))}autre=null;g.removeAttribute('srcdoc');delete g.dataset.k;$('#bcomp').hidden=true;$('#comp').setAttribute('aria-pressed',false);$('#comp').textContent=t2('Comparer','Compare');taille()};
+$('#autre').onchange=e=>{if(e.target.value!=='libre')compare(e.target.value)};$('#autre').addEventListener('pointerdown',()=>choixAutre($('#autre').value));
+$('#echange').onclick=async()=>{const e=autre.e,moi=await valide(JSON.parse(photo()));change(()=>pose1({...structuredClone(e),app:APP,nb}));autre={nom:t2('Ton mélange d’avant','Your previous mix'),e:moi,libre:1};choixAutre('libre');vignettes('garde');taille();charge2()};
+
+/* ---- clair ou sombre, sons ---- */
+$('#mode').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.m!==mode)change(()=>{mode=b.dataset.m})};
+const sonsListe=()=>{$('#son').innerHTML=`<option value="">${t2('Aucun','None')}</option>`+Object.entries(SONS).map(([k,n])=>`<option value="${k}">${TRX(n)}</option>`).join('');$('#son').value=SON};sonsListe();
+let essaiSon;$('#son').onchange=e=>{change(()=>{SON=e.target.value});if(!SON)return;document.documentElement.dataset.son=SON;essaiSon??=sonsIci();essaiSon(1);setTimeout(()=>essaiSon(1.3),260);dit(t2('Clique dans l’aperçu pour les entendre','Click in the preview to hear them'))};
+/* la même fonction, sans ses écouteurs : le mélangeur, lui, reste silencieux */
+const sonsIci=()=>new Function('document','return('+sons+')()')({documentElement:document.documentElement,addEventListener(){}});
+/* ---- petit écran : ce qui sert moins souvent passe dans un tiroir ---- */
+const PLACES=['#langue','#autres','#lapp','#nb','#bar'].map(q=>{const e=$(q),r=document.createComment(q);e.before(r);return[e,r]});
+function petit(){const p=PETIT.matches,o=$('#outil').classList;for(const[e,r]of PLACES)p?$('#tiroir').append(e):r.after(e);if(p&&o.contains('grand'))$('#grand').click();if(!p){o.remove('plein');$('#plein').setAttribute('aria-pressed',false);if($('#tiroir').matches(':popover-open'))$('#tiroir').hidePopover()}$('#copie').firstChild.data=p?t2('Copier','Copy'):t2('Copier pour l’IA','Copy for the AI');taille();$('#sec [aria-current]')?.scrollIntoView({block:'nearest',inline:'center'})}
+PETIT.addEventListener('change',petit);
+$('#plein').onclick=()=>{$('#plein').setAttribute('aria-pressed',$('#outil').classList.toggle('plein'))};
+/* un seul des deux volets ouvert à la fois, sinon la liste n'a plus de place */
+const VOLETS=[['#bfil','#filtre'],['#breg','#reg']];for(const[b,q]of VOLETS)$(b).onclick=()=>{const o=!$(q).classList.contains('ouvert');for(const[x,y]of VOLETS){const k=o&&x===b;$(y).classList.toggle('ouvert',k);$(x).setAttribute('aria-expanded',k)}};
+$('#credits').onclick=e=>{e.currentTarget.href='credits.html?lang='+LG};
+$('#feuille').onclick=()=>{telecharge(feuilleCSS(c,R()),'text/css',t2('mon-ui.css','my-ui.css'))};
+
+/* ---- lisibilité ---- */
+let durs=[];const PLUR=(n,a,b)=>n+' '+(n>1?b:a);
+function verifie(){clearTimeout(verifie.t);$('#lis').dataset.n='';verifie.t=setTimeout(async()=>{if(!pret)return;const moi=verifie.t,l=await LISIBLE.mesure(f.contentWindow);if(moi!==verifie.t)return;
+  /* un même défaut répété ne compte qu'une fois */
+  const G=new Map;for(const x of l){const k=x.p+'|'+x.e.tagName+'|'+x.e.className+'|'+x.k.toFixed(1),q=G.get(k);if(q)q.n++;else G.set(k,{...x,n:1})}durs=[...G.values()];const d=durs.filter(x=>x.dur).length,j=durs.length-d;
+  $('#lis').dataset.n=d?'dur':j?'juste':'ok';$('#lis span').textContent=d?t2(PLUR(d,'texte peu lisible','textes peu lisibles'),PLUR(d,'hard-to-read text','hard-to-read texts')):j?t2(PLUR(j,'texte un peu juste','textes un peu justes'),PLUR(j,'borderline text','borderline texts')):t2('Tout se lit bien','Everything reads well');liste()},1000)}
+const NOMP=Object.fromEntries(TOUT);
+function liste(){const d=durs.filter(x=>x.dur).length;$('#dlis').textContent=durs.length?`${d?t2('En rouge : le texte se confond avec ce qu’il y a derrière. ','In red: the text blends into what is behind it. '):''}${durs.length>d?t2('En jaune : ça se lit, mais une vue fatiguée aura du mal. ','In yellow: readable, but tired eyes will struggle. '):''}${t2('Change la pièce ou sa couleur.','Change the piece or its colour.')}`:t2('Tous les textes de tous les écrans ressortent assez de leur fond.','Every text on every screen stands out enough from its background.');
+ $('#llis').innerHTML=durs.slice(0,14).map((x,i)=>`<div><span><strong style="color:${x.dur?'#ff9a92':'#ffd773'}">${ech(x.mot)}</strong><small>${TRX(NOMP[x.p])}${x.ou?t2(', écran ',', screen ')+ech(x.ou):''}${x.n>1?`, ${x.n} ${t2('fois','times')}`:''}</small></span><button class="b" data-v="${i}">${t2('Montrer','Show')}</button><button class="b" data-c="${i}">${t2('Changer','Change')}</button></div>`).join('')+(durs.length>14?`<p>${t2(`Et ${durs.length-14} autres.`,`And ${durs.length-14} more.`)}</p>`:'')}
+function montreTexte(x){const d=f.contentDocument;if(x.ou&&ecran()!==x.ou)ouvre(f,x.ou);if(!x.e.isConnected)return verifie();x.e.scrollIntoView({block:'nearest'});const b=x.e.getBoundingClientRect(),m=d.createElement('div');d.getElementById('montre')?.remove();m.id='montre';m.style.cssText=`position:fixed;z-index:9999;pointer-events:none;left:${b.left-7}px;top:${b.top-7}px;width:${b.width+14}px;height:${b.height+14}px;border-radius:9px;border:4px solid #ff2d55;box-shadow:0 0 0 3px #fff`;d.body.append(m);setTimeout(()=>m.remove(),3500)}
+$('#llis').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v)return montreTexte(durs[b.dataset.v]);$('#plis').hidePopover();$(`#sec [data-t=${durs[b.dataset.c].p}]`).click();$(`#sec [data-t=${sec}]`).scrollIntoView({block:'nearest'})};
+/* changer de langue : tout se réécrit sur place, le mélange et l'écran ouvert ne bougent pas */
+function langue(l){if(l===LG||l!=='fr'&&l!=='en')return;const ou=[...f.contentDocument?.querySelectorAll('[data-vue]')||[]].findIndex(b=>b.hasAttribute('aria-current')),rang=ou<0?0:+f.contentDocument.querySelectorAll('[data-vue]')[ou].dataset.vue;LG=l;try{localStorage[CLL]=l}catch{}LISTES={};fixes();const s=$('#source').value;couleurs();appsListe();sonsListe();ensembles();$('#source').value=s;
+ {const v=forme;$('#forme').dataset.de='';menuForme();forme=$('#forme').value=v}$('#grand').textContent=$('#outil').classList.contains('grand')?t2('Revenir à l’aperçu','Back to the preview'):t2('Voir en grand','Full view');if(autre)$('#comp').textContent=t2('Arrêter de comparer','Stop comparing');
+ melanges();$('#ipal').replaceChildren();montre();charge();f.addEventListener('load',()=>f.contentDocument.querySelector(`[data-vue="${rang}"]`)?.click(),{once:true});if(autre){choixAutre(autre.libre?'libre':$('#autre').value);charge2()}vignettes('garde');petit()}
+$('#langue').onclick=e=>{const b=e.target.closest('button');if(b)langue(b.dataset.l)};
+montre();petit();taille();charge();if(recu)dit(t2('Mélange du lien ouvert','Mix from the link opened'));await vignettes();totaux();let haut0=innerHeight,rt,large0=$('#vigs').clientWidth;new ResizeObserver(()=>{if($('#vigs').clientWidth===large0&&innerHeight===haut0)return;large0=$('#vigs').clientWidth;haut0=innerHeight;clearTimeout(rt);rt=setTimeout(()=>vignettes('garde'),120)}).observe($('#vigs'));
+document.fonts.addEventListener('loadingdone',()=>mis.forEach(cale));
+/* pour les essais */
+window.ESSAI={langue,pose:async m=>{const e=await valide(m);change(()=>pose1(e))},met:(n)=>{change(()=>Object.assign(c,n))},etat:()=>({...etat(),sec,cat,n:L.length,verrou:[...verrou]}),hasard,feuille:()=>feuilleCSS(c,R()),durs:()=>durs,page:()=>page(c,R(),nb),lien:()=>enLien(etat()),R,liste:t=>toute(t),charger};
+})()</script></body></html>

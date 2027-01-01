@@ -1,0 +1,7 @@
+{
+  "name": "ui-shaker",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "scripts": { "test": "node outils/langue.mjs", "start": "node serve.js" }
+}
