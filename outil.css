@@ -51,6 +51,7 @@ select option,select optgroup{background:#16161a;color:var(--txt)}
 #filtre input,#fmel input{height:36px;padding:0 12px;border:0;border-radius:8px;background:var(--bt);box-shadow:inset 0 0 0 1px var(--trait);color:inherit;font:inherit}#filtre input::placeholder,#fmel input::placeholder{color:var(--gris)}
 #outil #filtre select{padding:0 8px;min-width:0;width:100%}#filtre #forme{grid-column:1/-1}#filtre #forme[hidden]{display:none}
 #compte{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:9px;font-size:14px;color:var(--gris)}#compte>div{display:flex;gap:6px}#outil #compte .b{height:32px;color:var(--txt)}#outil #favs{padding:0 10px;gap:5px}
+#calme{display:flex;align-items:center;gap:10px;margin:8px 0;padding:9px 11px;border-radius:10px;border:1px solid #e0b341;background:#e0b34122;font-size:14px;line-height:1.3}#calme[hidden]{display:none}#calme p{flex:1;margin:0}#calme .b{flex:none}#calme:not(.oui) .b{background:#e0b341;border-color:#e0b341;color:#17130a;font-weight:600}#calme.oui{border-color:#fff2;background:none}
 #vigs{overflow:hidden scroll;position:relative;contain:strict}#pile{position:relative}#vide{padding:26px 18px;color:var(--gris)}
 .vig{position:absolute;border-radius:10px;overflow:hidden;background:#131316;box-shadow:inset 0 0 0 1px var(--trait)}.vig:hover{background:#1d1d22}
 .vig.on{background:#3a1319;box-shadow:0 0 0 2px var(--rouge),0 0 20px rgba(224,53,69,.5)}.vig.on>p{font-weight:600;color:#fff}

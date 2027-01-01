@@ -265,10 +265,13 @@ function gestes(){const html=document.documentElement,app=document.querySelector
  /* l'écran qui vient de s'ouvrir reçoit la classe « arrive » le temps de son arrivée */
  let vu=-1,fin;const arrive=()=>{const V=[...app.querySelectorAll('.vue')],v=V[vu];clearTimeout(fin);V.forEach(x=>x.classList.remove('arrive'));if(!v)return;void v.offsetWidth;v.classList.add('arrive');fin=setTimeout(()=>v.classList.remove('arrive'),1700)};
  const regarde=()=>{pose();const n=[...app.querySelectorAll('.vue')].findIndex(v=>!v.hidden);if(n!==vu){vu=n;arrive()}};
- new MutationObserver(regarde).observe(app,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});regarde();document.addEventListener('rejoue',arrive);
+ new MutationObserver(regarde).observe(app,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});regarde();
+ /* « rejoue » : revoir l'arrivée de l'écran ; avec le détail « clic », l'effet du clic sur le premier bouton visible */
+ document.addEventListener('rejoue',e=>{if(e.detail!=='clic')return arrive();const b=[...app.querySelectorAll('.bouton,.pl[data-p=bouton]')].find(x=>x.getClientRects().length);if(b)frappe(b)});
  app.addEventListener('pointermove',e=>{const b=e.target.closest(BT);if(!b)return;const u=b.querySelector(':scope>.fx.s');if(!u)return;const r=u.getBoundingClientRect();u.style.setProperty('--sx',e.clientX-r.left+'px');u.style.setProperty('--sy',e.clientY-r.top+'px')});
- app.addEventListener('click',e=>{const b=e.target.closest(TOUS);if(!b||b.disabled)return;b.classList.remove('appui');void b.offsetWidth;b.classList.add('appui');clearTimeout(b.appui);b.appui=setTimeout(()=>b.classList.remove('appui'),1300);
+ const frappe=(b,x,y)=>{b.classList.remove('appui');void b.offsetWidth;b.classList.add('appui');clearTimeout(b.appui);b.appui=setTimeout(()=>b.classList.remove('appui'),1300);
   if(!b.matches(BT))return;const q=coeur(b),r=q.getBoundingClientRect(),dehors=getComputedStyle(app).getPropertyValue('--dehors').trim();b.querySelector(':scope>.fx.c')?.remove();const u=voile(dehors?app:b,'c');
   if(dehors)u.style.cssText=`left:${r.left}px;top:${r.top}px;right:auto;bottom:auto;width:${r.width}px;height:${r.height}px;border-radius:${getComputedStyle(q).borderRadius};color:${getComputedStyle(q).color};--rayon:${getComputedStyle(q).borderTopLeftRadius}`;
   /* au clavier, pas de souris : ça part du milieu */
-  if(e.clientX||e.clientY){u.style.setProperty('--cx',e.clientX-r.left+'px');u.style.setProperty('--cy',e.clientY-r.top+'px')}setTimeout(()=>u.remove(),1100)})}
+  if(x||y){u.style.setProperty('--cx',x-r.left+'px');u.style.setProperty('--cy',y-r.top+'px')}setTimeout(()=>u.remove(),1100)};
+ app.addEventListener('click',e=>{const b=e.target.closest(TOUS);if(b&&!b.disabled)frappe(b,e.clientX,e.clientY)})}
