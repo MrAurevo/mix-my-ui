@@ -174,7 +174,7 @@ const TAILLE={survol:[84,150],clic:[100,150],entree:[112,150],continu:[92,150],t
 let L=[],G={},mis=new Map;
 const POSE=new Set(['fond','cadre','titre','menu','tout']);
 const etoile=n=>{const o=aime(sec,n);return`<button class="et" aria-pressed="${o}" aria-label="${t2('Favori','Favourite')}" title="${o?t2('Enlever des favoris','Remove from favourites'):t2('Mettre en favori','Add to favourites')}">${o?'★':'☆'}</button>`};
-function vignette(x){const n=x.id,v=document.createElement('div');v.className='vig';v.dataset.n=n;const nom=genre(n)==='m'?`${n}. ${x.nom}`:x.nom;v.innerHTML=`<button aria-label="${ech(nom)}"></button><div class="boite" inert></div><p title="${ech(nom)}">${ech(nom)}</p>${n?etoile(n):''}`;const b=v.children[1],E=RE[sec]?.c||RE[sec]?.p?{c:RE[sec].c,p:RE[sec].p}:{};
+function vignette(x){const n=x.id,v=document.createElement('div');v.className='vig';v.dataset.n=n;const nom=x.nom;v.innerHTML=`<button aria-label="${ech(nom)}"></button><div class="boite" inert></div><p title="${ech(nom)}">${ech(nom)}</p>${n?etoile(n):''}`;const b=v.children[1],E=RE[sec]?.c||RE[sec]?.p?{c:RE[sec].c,p:RE[sec].p}:{};
  if(!n){b.classList.add('rien');b.textContent='—';return v}
  const s=b.attachShadow({mode:'open'});s.adoptedStyleSheets=[BASE];
  if(x.src==='a'){vigAnim(b,s,n,E);return v}
